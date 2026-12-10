@@ -1,0 +1,8 @@
+# Managed by Megrez.
+interface:
+  display_name: "Megrez Run"
+  short_description: "Improve and answer a plain-language request"
+  default_prompt: "Use $mgx-run to draft an FAQ from these public release notes."
+
+policy:
+  allow_implicit_invocation: false

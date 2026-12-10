@@ -1,0 +1,8 @@
+# Managed by Megrez.
+interface:
+  display_name: "Megrez Improve"
+  short_description: "Rewrite a task as a reusable prompt"
+  default_prompt: "Use $mgx-improve to turn my meeting-summary request into a reusable prompt."
+
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a problem with the CLI or a skill
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Megrez version
+      description: Run mgx --version if the CLI is installed.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the OS, Node.js version, and the AI host or model involved.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps and expected behavior
+      description: Include the smallest reproducible example with synthetic data and describe what happened.
+    validations:
+      required: true

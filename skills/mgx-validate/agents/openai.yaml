@@ -1,0 +1,8 @@
+# Managed by Megrez.
+interface:
+  display_name: "Megrez Validate"
+  short_description: "Audit a prompt for concrete quality issues"
+  default_prompt: "Use $mgx-validate to review the prompt below."
+
+policy:
+  allow_implicit_invocation: false

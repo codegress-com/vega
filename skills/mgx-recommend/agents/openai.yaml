@@ -1,0 +1,8 @@
+# Managed by Megrez.
+interface:
+  display_name: "Megrez Recommend"
+  short_description: "Choose a technique for a prompting task"
+  default_prompt: "Use $mgx-recommend to help me categorize incoming feedback."
+
+policy:
+  allow_implicit_invocation: false
