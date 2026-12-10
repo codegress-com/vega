@@ -1,4 +1,4 @@
-# Vega
+<h1><img src="assets/logo_main_dark_full.svg" alt="Vega" width="420"></h1>
 
 Vega turns an everyday request into a focused prompt and uses it to produce an answer. Use `vgx` from the terminal or install the skills in Claude Code and Codex.
 
@@ -75,6 +75,10 @@ The standalone CLI uses a Chat Completions endpoint with support for JSON mode a
 | `VGX_TIMEOUT_MS` | Per-request timeout in milliseconds, default `60000` |
 
 `run --max-output-tokens <n>` sets the answer token budget. The default is 4096. Model requests can incur provider charges. The selected provider receives your prompt and any attached text. Vega keeps coaching history in memory, sends no telemetry of its own, and asks OpenAI not to store completions. Your provider's own data handling terms still apply. The standalone CLI returns text and has no model-accessible shell, file, or web tools.
+
+## Logos
+
+[Full logo (SVG)](assets/logo_main_dark_full.svg) · [Square icon (PNG)](assets/logo_main_dark_short.png)
 
 ## License
 

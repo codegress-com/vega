@@ -15,7 +15,7 @@
   "keywords": ["prompt-engineering", "ai", "cli", "agent-skills", "codex", "claude-code"],
   "engines": { "node": ">=22" },
   "bin": { "vgx": "bin/vgx.mjs" },
-  "files": ["bin/", "lib/", "skills/", "docs/", "CHANGELOG.md", "SECURITY.md"],
+  "files": ["assets/", "bin/", "lib/", "skills/", "docs/", "CHANGELOG.md", "SECURITY.md"],
   "scripts": {
     "test": "node --test",
     "test:package": "node scripts/package-smoke.mjs",

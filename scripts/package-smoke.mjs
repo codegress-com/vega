@@ -13,7 +13,15 @@ const invoke = (bin, args, cwd) => execFileSync(process.execPath, [bin, ...args]
 try {
   const [packed] = JSON.parse(npm('pack', root, '--ignore-scripts', '--json', '--pack-destination', temp));
   const shipped = new Set(packed.files.map(({ path }) => path));
-  for (const file of ['LICENSE', 'README.md', 'bin/vgx.mjs', 'docs/quickstart-cs.md', 'lib/provider.mjs']) {
+  for (const file of [
+    'LICENSE',
+    'README.md',
+    'assets/logo_main_dark_full.svg',
+    'assets/logo_main_dark_short.png',
+    'bin/vgx.mjs',
+    'docs/quickstart-cs.md',
+    'lib/provider.mjs',
+  ]) {
     assert.ok(shipped.has(file), `Missing ${file}`);
   }
   for (const file of shipped) {
