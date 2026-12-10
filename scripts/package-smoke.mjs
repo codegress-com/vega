@@ -6,14 +6,14 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const temp = await mkdtemp(join(tmpdir(), 'megrez-pack-'));
+const temp = await mkdtemp(join(tmpdir(), 'vega-pack-'));
 const npm = (...args) => execFileSync(process.execPath, [process.env.npm_execpath, ...args], { encoding: 'utf8' });
 const invoke = (bin, args, cwd) => execFileSync(process.execPath, [bin, ...args], { cwd, encoding: 'utf8' });
 
 try {
   const [packed] = JSON.parse(npm('pack', root, '--ignore-scripts', '--json', '--pack-destination', temp));
   const shipped = new Set(packed.files.map(({ path }) => path));
-  for (const file of ['LICENSE', 'README.md', 'bin/mgx.mjs', 'docs/quickstart-cs.md', 'lib/provider.mjs']) {
+  for (const file of ['LICENSE', 'README.md', 'bin/vgx.mjs', 'docs/quickstart-cs.md', 'lib/provider.mjs']) {
     assert.ok(shipped.has(file), `Missing ${file}`);
   }
   for (const file of shipped) {
@@ -27,12 +27,12 @@ try {
     join(temp, packed.filename));
   const modules = join(prefix, 'node_modules');
   const bin = process.platform === 'win32'
-    ? join(modules, '@codegress', 'megrez', 'bin', 'mgx.mjs')
-    : join(modules, '.bin', 'mgx');
-  if (process.platform === 'win32') await access(join(modules, '.bin', 'mgx.cmd'));
+    ? join(modules, '@codegress', 'vega', 'bin', 'vgx.mjs')
+    : join(modules, '.bin', 'vgx');
+  if (process.platform === 'win32') await access(join(modules, '.bin', 'vgx.cmd'));
 
   assert.equal(invoke(bin, ['--version'], project).trim(), packed.version);
-  assert.match(invoke(bin, ['--help'], project), /mgx <command>/);
+  assert.match(invoke(bin, ['--help'], project), /vgx <command>/);
   for (const [agent, folder] of [['codex', '.agents'], ['claude', '.claude']]) {
     const result = JSON.parse(invoke(bin, ['install', '--agent', agent, '--json'], project));
     assert.equal(result.skills.length, 6);
@@ -47,7 +47,7 @@ try {
       }
     }
   }
-  console.log(`Verified ${packed.name}@${packed.version} by installing the tarball and running mgx.`);
+  console.log(`Verified ${packed.name}@${packed.version} by installing the tarball and running vgx.`);
 } finally {
   await rm(temp, { recursive: true, force: true });
 }

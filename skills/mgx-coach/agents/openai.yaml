@@ -1,8 +1,0 @@
-# Managed by Megrez.
-interface:
-  display_name: "Megrez Coach"
-  short_description: "Build a prompt through focused questions"
-  default_prompt: "Use $mgx-coach to help me design a prompt for a monthly report."
-
-policy:
-  allow_implicit_invocation: false

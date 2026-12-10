@@ -1,0 +1,8 @@
+# Managed by Vega.
+interface:
+  display_name: "Vega Run"
+  short_description: "Improve and answer a plain-language request"
+  default_prompt: "Use $vgx-run to draft an FAQ from these public release notes."
+
+policy:
+  allow_implicit_invocation: false

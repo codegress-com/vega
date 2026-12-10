@@ -1,8 +1,8 @@
 ---
-name: mgx-improve
+name: vgx-improve
 description: Rewrite a raw task or rough prompt as a concise, reusable prompt without executing it. Use when the user wants a better version to copy or reuse.
 ---
-<!-- Managed by Megrez. -->
+<!-- Managed by Vega. -->
 
 1. Identify the intended action, relevant context, source inputs, meaningful constraints, and output the user will use. Preserve the user's language, facts, scope, and requirements.
 2. Ask only for a missing decision or source that materially changes the deliverable. Use clear placeholders for inputs that vary between runs. Mark reasonable assumptions when necessary.

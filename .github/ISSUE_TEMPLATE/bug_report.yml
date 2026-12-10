@@ -4,8 +4,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: Megrez version
-      description: Run mgx --version if the CLI is installed.
+      label: Vega version
+      description: Run vgx --version if the CLI is installed.
     validations:
       required: true
   - type: input

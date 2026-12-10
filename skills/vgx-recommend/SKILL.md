@@ -1,8 +1,8 @@
 ---
-name: mgx-recommend
+name: vgx-recommend
 description: Recommend a prompting technique for a concrete task and demonstrate it with a short example. Use when the user asks which approach fits.
 ---
-<!-- Managed by Megrez. -->
+<!-- Managed by Vega. -->
 
 Choose the smallest technique that addresses the task's main difficulty.
 

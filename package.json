@@ -1,20 +1,20 @@
 {
-  "name": "@codegress/megrez",
+  "name": "@codegress/vega",
   "version": "0.1.0",
   "description": "Turn plain-language requests into effective prompts and run them with AI.",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/codegress-com/megrez.git"
+    "url": "git+https://github.com/codegress-com/vega.git"
   },
-  "homepage": "https://github.com/codegress-com/megrez#readme",
+  "homepage": "https://github.com/codegress-com/vega#readme",
   "bugs": {
-    "url": "https://github.com/codegress-com/megrez/issues"
+    "url": "https://github.com/codegress-com/vega/issues"
   },
   "keywords": ["prompt-engineering", "ai", "cli", "agent-skills", "codex", "claude-code"],
   "engines": { "node": ">=22" },
-  "bin": { "mgx": "bin/mgx.mjs" },
+  "bin": { "vgx": "bin/vgx.mjs" },
   "files": ["bin/", "lib/", "skills/", "docs/", "CHANGELOG.md", "SECURITY.md"],
   "scripts": {
     "test": "node --test",

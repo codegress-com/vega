@@ -1,0 +1,8 @@
+# Managed by Vega.
+interface:
+  display_name: "Vega Coach"
+  short_description: "Build a prompt through focused questions"
+  default_prompt: "Use $vgx-coach to help me design a prompt for a monthly report."
+
+policy:
+  allow_implicit_invocation: false

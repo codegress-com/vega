@@ -1,8 +1,8 @@
 ---
-name: mgx-coach
+name: vgx-coach
 description: Build a prompt interactively by asking one focused question at a time. Use when the user needs help discovering requirements or wants a prompting coach.
 ---
-<!-- Managed by Megrez. -->
+<!-- Managed by Vega. -->
 
 1. Start with the user's goal and anything already known about the audience, inputs, constraints, or output. If they have not described a goal, ask for it.
 2. Ask one question whose answer would most change the prompt. Adapt to each reply. Skip resolved details and offer a reasonable default or placeholder when the user is unsure.

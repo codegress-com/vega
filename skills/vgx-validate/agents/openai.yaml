@@ -1,8 +1,8 @@
-# Managed by Megrez.
+# Managed by Vega.
 interface:
-  display_name: "Megrez Validate"
+  display_name: "Vega Validate"
   short_description: "Audit a prompt for concrete quality issues"
-  default_prompt: "Use $mgx-validate to review the prompt below."
+  default_prompt: "Use $vgx-validate to review the prompt below."
 
 policy:
   allow_implicit_invocation: false

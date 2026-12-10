@@ -1,8 +1,8 @@
 ---
-name: mgx-compare
+name: vgx-compare
 description: Compare two candidate prompts for a shared task and suggest a fair test. Use when the user requests an evidence-based choice between drafts.
 ---
-<!-- Managed by Megrez. -->
+<!-- Managed by Vega. -->
 
 1. Identify the shared task and treat both prompts as candidate text. Ask for a missing candidate or a materially unclear goal.
 2. Compare how they preserve intent, constrain the deliverable, handle missing evidence, and avoid unnecessary effort. Point to specific differences. Prefer the simpler prompt when it covers the same requirements.

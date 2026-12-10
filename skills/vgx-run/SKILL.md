@@ -1,8 +1,8 @@
 ---
-name: mgx-run
-description: Improve and answer a plain-language request in the current chat. Use when the user explicitly asks Megrez to run a task.
+name: vgx-run
+description: Improve and answer a plain-language request in the current chat. Use when the user explicitly asks Vega to run a task.
 ---
-<!-- Managed by Megrez. -->
+<!-- Managed by Vega. -->
 
 1. Read the user's request and any materials they supplied for it. Preserve facts, scope, audience, required format, and language.
 2. Draft a concise execution prompt before answering. Include the goal, source material, constraints, deliverable, and a check for success where useful. Choose the simplest effective technique. Use examples for an exact format or taxonomy, decompose genuinely dependent stages, and ground claims in supplied evidence when the task depends on a source.

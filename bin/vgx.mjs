@@ -16,7 +16,7 @@ const inputOptions = {
   context: { type: 'string', multiple: true },
   json: { type: 'boolean' },
 };
-const help = `Usage: mgx <command> [options] [request]
+const help = `Usage: vgx <command> [options] [request]
 
 Commands
   run          Improve a request and execute the result
@@ -36,7 +36,7 @@ Options
   --against <path>            Read candidate B (compare)
   --agent codex|claude        Select the skill host (install)
   --user                      Install in the user's home directory (install)
-  --update                    Replace existing Megrez skill files (install)
+  --update                    Replace existing Vega skill files (install)
   -h, --help                  Show help
   -v, --version               Show the version
 
@@ -151,7 +151,7 @@ async function main(args) {
     const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
     return stdout(manifest.version);
   }
-  if (!commands.has(command)) throw new Error(`Unknown command "${command}". Run mgx --help.`);
+  if (!commands.has(command)) throw new Error(`Unknown command "${command}". Run vgx --help.`);
 
   const options = command === 'install'
     ? { agent: { type: 'string' }, user: { type: 'boolean' }, update: { type: 'boolean' }, json: { type: 'boolean' } }
@@ -167,7 +167,7 @@ async function main(args) {
   if (values.help) return stdout(help);
   if (command === 'install') {
     const result = await installSkills({ ...values, cwd: process.cwd() });
-    return stdout(values.json ? JSON.stringify(result) : `Installed ${result.skills.length} Megrez skills in ${result.root}`);
+    return stdout(values.json ? JSON.stringify(result) : `Installed ${result.skills.length} Vega skills in ${result.root}`);
   }
   if (command === 'compare' && !values.against) throw new Error('Supply the second prompt with --against <file>.');
   const maxTokens = command === 'run' ? positiveInteger(values['max-output-tokens'], '--max-output-tokens') : undefined;
@@ -203,6 +203,6 @@ async function main(args) {
 }
 
 main(process.argv.slice(2)).catch((error) => {
-  stderr(`mgx: ${error.message}`);
+  stderr(`vgx: ${error.message}`);
   process.exitCode = 1;
 });

@@ -8,12 +8,12 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-const cli = fileURLToPath(new URL('../bin/mgx.mjs', import.meta.url));
+const cli = fileURLToPath(new URL('../bin/vgx.mjs', import.meta.url));
 const draft = { prompt: 'Draft a short neutral summary.', technique: 'direct', assumptions: [], questions: [] };
 
 function run(args, { env, cwd, stdin = '' } = {}) {
   const cleanEnv = Object.fromEntries(Object.entries(process.env)
-    .filter(([key]) => !key.startsWith('MGX_') && key !== 'OPENAI_API_KEY'));
+    .filter(([key]) => !key.startsWith('VGX_') && key !== 'OPENAI_API_KEY'));
   const child = spawn(process.execPath, [cli, ...args], { cwd, env: { ...cleanEnv, ...env } });
   let stdout = '';
   let stderr = '';
@@ -24,7 +24,7 @@ function run(args, { env, cwd, stdin = '' } = {}) {
 }
 
 async function workspace(t) {
-  const folder = await mkdtemp(join(tmpdir(), 'mgx-test-'));
+  const folder = await mkdtemp(join(tmpdir(), 'vgx-test-'));
   t.after(() => rm(folder, { recursive: true, force: true }));
   return folder;
 }
@@ -51,7 +51,7 @@ async function fixture(t, ...replies) {
     server.close();
     server.closeAllConnections();
   });
-  return { requests, env: { MGX_BASE_URL: `http://127.0.0.1:${server.address().port}/v1/` } };
+  return { requests, env: { VGX_BASE_URL: `http://127.0.0.1:${server.address().port}/v1/` } };
 }
 
 test('run uses two calls, preserving the original task and verbatim context', async (t) => {
@@ -61,7 +61,7 @@ test('run uses two calls, preserving the original task and verbatim context', as
   await writeFile(join(cwd, 'notes.txt'), text);
   const result = await run([
     'run', '--json', '--show-prompt', '--max-output-tokens', '900', '--context', 'notes.txt',
-  ], { cwd, env: { ...env, MGX_MODEL: 'editor', MGX_EXECUTOR_MODEL: 'writer', MGX_API_KEY: 'test-key' },
+  ], { cwd, env: { ...env, VGX_MODEL: 'editor', VGX_EXECUTOR_MODEL: 'writer', VGX_API_KEY: 'test-key' },
     stdin: 'Shrň poznámky.\n' });
   assert.equal(result.code, 0, result.stderr);
   assert.deepEqual(JSON.parse(result.stdout), { status: 'ok', ...draft, answer: 'Krátké shrnutí.' });
@@ -148,7 +148,7 @@ test('bad model responses never launch execution', async (t) => {
 test('custom endpoints never receive an implicit OpenAI key or follow redirects', async (t) => {
   const target = await fixture(t, draft);
   const { requests, env } = await fixture(t, {
-    http: 307, headers: { location: `${target.env.MGX_BASE_URL}chat/completions` },
+    http: 307, headers: { location: `${target.env.VGX_BASE_URL}chat/completions` },
   });
   const result = await run(['improve', 'Improve this.'], { env: { ...env, OPENAI_API_KEY: 'only-for-openai' } });
   assert.equal(result.code, 1);
@@ -166,13 +166,13 @@ test('missing credentials, invalid argument combinations, and oversized input ar
 
 test('installation is repeatable and protects existing files', async (t) => {
   const cwd = await workspace(t);
-  const file = join(cwd, '.agents', 'skills', 'mgx-validate', 'SKILL.md');
-  await mkdir(join(cwd, '.agents', 'skills', 'mgx-validate'), { recursive: true });
+  const file = join(cwd, '.agents', 'skills', 'vgx-validate', 'SKILL.md');
+  await mkdir(join(cwd, '.agents', 'skills', 'vgx-validate'), { recursive: true });
   await writeFile(file, 'Existing user skill');
 
   assert.equal((await run(['install', '--agent', 'codex', '--update'], { cwd })).code, 1);
   assert.equal(await readFile(file, 'utf8'), 'Existing user skill');
-  await assert.rejects(readFile(join(cwd, '.agents', 'skills', 'mgx-run', 'SKILL.md')), { code: 'ENOENT' });
+  await assert.rejects(readFile(join(cwd, '.agents', 'skills', 'vgx-run', 'SKILL.md')), { code: 'ENOENT' });
 
   await rm(file);
   const result = await run(['install', '--agent', 'codex', '--json'], { cwd });

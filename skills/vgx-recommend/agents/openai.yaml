@@ -1,0 +1,8 @@
+# Managed by Vega.
+interface:
+  display_name: "Vega Recommend"
+  short_description: "Choose a technique for a prompting task"
+  default_prompt: "Use $vgx-recommend to help me categorize incoming feedback."
+
+policy:
+  allow_implicit_invocation: false

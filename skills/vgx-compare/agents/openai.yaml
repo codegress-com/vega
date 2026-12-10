@@ -1,0 +1,8 @@
+# Managed by Vega.
+interface:
+  display_name: "Vega Compare"
+  short_description: "Compare two prompts against the same task"
+  default_prompt: "Use $vgx-compare to compare these two drafts for the same task."
+
+policy:
+  allow_implicit_invocation: false
