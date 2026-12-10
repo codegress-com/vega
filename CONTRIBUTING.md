@@ -1,22 +1,17 @@
-# Contributing to Vega
+# Get help or share feedback
 
-Use Node.js 22 or later and npm. The CLI has no runtime dependencies.
+Use GitHub Issues to ask a question, report a problem, or propose a change. Check for an existing issue before opening a new one and add relevant information there when it covers the same topic. [Search existing issues](https://github.com/codegress-com/vega/issues)
 
-```sh
-npm ci
-npm run check
-```
+| What you need | What to include |
+| --- | --- |
+| [Ask a question](https://github.com/codegress-com/vega/issues/new?template=question.yml) | What you are trying to do and where you got stuck |
+| [Report a problem](https://github.com/codegress-com/vega/issues/new?template=bug_report.yml) | The command or skill, expected result, actual result, and a synthetic example |
+| [Suggest an improvement](https://github.com/codegress-com/vega/issues/new?template=feature.yml) | The task and what a better outcome would let you do |
 
-`npm test` exercises the CLI against a local test endpoint. `npm run test:package` installs the generated tarball and checks the published entry point and skill installation. These checks require no API key. For model-specific changes, include a minimal prompt, expected behavior, and the provider/model used to check it. Use synthetic data in tests, examples, and issues.
+Write in English. Share relevant excerpts and remove credentials and personal information. For a security concern, follow the [security reporting instructions](SECURITY.md).
 
-The CLI workflow and response contracts live in `lib/prompting.mjs`. The host skill instructions live under `skills/`. If you change a workflow, review both versions and the user documentation.
+## Maintainers
 
-## Releasing
+Start from `main` on a topic branch and open a pull request. Run `npm run check`. Record the commands, environments, and scenarios covered. When behavior changes, update the affected guides and link them in the pull request. Resolve review conversations and wait for CI before squash-merging.
 
-1. Update the changelog and run `npm version <version> --no-git-tag-version` if changing the version. Run `npm run check` and merge the release commit into `main`.
-2. Bootstrap the npm package once with a maintainer account that can publish to the `@codegress` scope. From the verified release commit, run `npm ci`, `npm run check`, then `npm publish --access public --ignore-scripts`. Complete npm's account verification prompts.
-3. In the npm package settings, authorize the GitHub Actions trusted publisher with organization `codegress-com`, repository `vega`, and workflow `publish-npm.yml`. Enable publishing. The workflow enables npm provenance for a public GitHub repository and disables it for a private one.
-4. For subsequent versions, run **Publish npm package** from `main` with publishing enabled. Running it with the default input performs verification only.
-5. Confirm the new version is visible with `npm view @codegress/vega version`. Create the matching tag and GitHub release with the changelog entry.
-
-[npm trusted publishing documentation](https://docs.npmjs.com/trusted-publishers/)
+[Development and release process](docs/development.md) · [Engineering policy](policies/engineering.md)

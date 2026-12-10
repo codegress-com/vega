@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { access, mkdtemp, mkdir, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -19,7 +19,9 @@ try {
     'assets/logo_main_dark_full.svg',
     'assets/logo_main_dark_short.png',
     'bin/vgx.mjs',
+    'docs/install.md',
     'docs/quickstart-cs.md',
+    'docs/tutorial/meeting-notes.txt',
     'lib/provider.mjs',
   ]) {
     assert.ok(shipped.has(file), `Missing ${file}`);
@@ -34,6 +36,16 @@ try {
   npm('install', '--prefix', prefix, '--offline', '--ignore-scripts', '--no-audit', '--no-fund',
     join(temp, packed.filename));
   const modules = join(prefix, 'node_modules');
+  const installed = join(modules, '@codegress', 'vega');
+  for (const file of shipped) {
+    if (!file.endsWith('.md')) continue;
+    const markdown = await readFile(join(installed, file), 'utf8');
+    for (const [, target] of markdown.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)) {
+      if (/^(?:[a-z][a-z+.-]*:|\/)/i.test(target)) continue;
+      const link = posix.join(posix.dirname(file), target);
+      assert.ok(shipped.has(link), `Missing link target ${target} in ${file}`);
+    }
+  }
   const bin = process.platform === 'win32'
     ? join(modules, '@codegress', 'vega', 'bin', 'vgx.mjs')
     : join(modules, '.bin', 'vgx');

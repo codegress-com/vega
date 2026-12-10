@@ -1,3 +1,5 @@
+[Vega](../README.md) / [Documentation](README.md) / Prompting techniques
+
 # How Vega chooses a technique
 
 Vega starts with the user's deliverable and uses the least complex technique that makes it easier to obtain or verify. A clear instruction may be enough for a small drafting task. A recurring extraction or decision-support task needs more explicit requirements.
