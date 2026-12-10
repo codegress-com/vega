@@ -1,4 +1,4 @@
-<img src="assets/logo_main_dark_full.svg" alt="" width="420">
+![Vega wordmark beside a violet-white star](docs/images/vega-hero.webp)
 
 # Vega
 
