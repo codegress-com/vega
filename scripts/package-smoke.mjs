@@ -19,6 +19,7 @@ try {
     'assets/logo_main_dark_full.svg',
     'assets/logo_main_dark_short.png',
     'bin/vgx.mjs',
+    'docs/images/vega-hero.webp',
     'docs/install.md',
     'docs/quickstart-cs.md',
     'docs/tutorial/meeting-notes.txt',
