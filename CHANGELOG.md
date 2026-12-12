@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.1.1-alfa
 
-- Renamed the main CLI commands to `do`, `rewrite`, `check`, and `suggest-technique` and aligned their Codex and Claude Code skill names. The previous terminal names remain aliases. `vgx do --show-prompt` displays the rewritten prompt before the answer.
+- Renamed `run` to `do`, `improve` to `rewrite`, `validate` to `check`, and `recommend` to `suggest-technique`. The previous CLI names remain aliases.
+- Renamed the corresponding Codex and Claude Code skills. Rerun `vgx install --agent codex` or `vgx install --agent claude` to add them to your project.
+- Use `vgx do --show-prompt` to see the rewritten prompt before Vega requests the answer.
 
 ## 0.1.0-alfa
 

@@ -8,7 +8,7 @@
 | --- | --- |
 | npm reports `E404` for `@codegress/vega@alfa` | Check whether a version is published. If you have repository access, use the [source instructions](install.md#from-a-source-checkout). |
 | The terminal cannot find `vgx` | Open a fresh terminal and try `vgx --version`. If you installed from a checkout, check that you ran `npm install --global .` there. You can also run `node bin/vgx.mjs --version` from the checkout. |
-| The assistant cannot find `vgx-do` | Install from the same folder the assistant opened, or use `--user`. Start a fresh session. Use `$vgx-do` in Codex and `/vgx-do` in Claude Code. |
+| The assistant cannot find `vgx-do` | Run `vgx --version` and upgrade to `0.1.1-alfa` or later. Install skills from the same folder the assistant opened, or use `--user`. Start a fresh session. Use `$vgx-do` in Codex and `/vgx-do` in Claude Code. |
 | The installer reports an existing file | Rerun with `--update` if Vega manages the file and you want to replace it. Move a conflicting custom or edited copy somewhere else to preserve it. |
 
 ## Model and credentials
@@ -20,7 +20,7 @@
 | HTTP 429 | Check the provider's quota and rate limits for the selected account. |
 | The request times out | Check that the endpoint is reachable. For a slower model, set a higher `VGX_TIMEOUT_MS`. |
 | The provider returns invalid JSON, an invalid design result, or no complete text | Check whether the endpoint and selected model support Chat Completions JSON object mode. Try a simpler request or a different `VGX_MODEL`. |
-| The answer was cut off | Reduce the requested output or raise `run --max-output-tokens`. If Vega reports the design response was cut off, narrow the request or select another design model. |
+| The answer was cut off | Reduce the requested output or raise `vgx do --max-output-tokens`. If Vega reports the design response was cut off, narrow the request or select another design model. |
 
 See [model configuration](cli.md#model-configuration) for defaults and accepted settings.
 

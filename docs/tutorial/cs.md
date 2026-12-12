@@ -34,7 +34,7 @@ Zkontrolujte, že odpověď zachovala Kláru a původní termín, označila chyb
 Stejný postup si můžete vyzkoušet v kořenové složce klonu. Níže uvedený soubor obsahuje anglickou verzi zápisu. V zadání si můžete vyžádat výstup v češtině.
 
 ```sh
-node bin/vgx.mjs run --show-prompt --context docs/tutorial/meeting-notes.txt "Vrať českou tabulku Úkol, Kdo a Termín. Vypiš pouze výslovně dohodnuté úkoly. Chybějící údaje označ Neuvedeno a termíny ponech podle zápisu."
+node bin/vgx.mjs do --show-prompt --context docs/tutorial/meeting-notes.txt "Vrať českou tabulku Úkol, Kdo a Termín. Vypiš pouze výslovně dohodnuté úkoly. Chybějící údaje označ Neuvedeno a termíny ponech podle zápisu."
 ```
 
 Terminál vypíše přepsaný prompt na stderr a tabulku na stdout. V chatu můžete Vegu o přepsaný prompt požádat.

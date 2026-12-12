@@ -1,6 +1,6 @@
 {
   "name": "@codegress/vega",
-  "version": "0.1.0-alfa",
+  "version": "0.1.1-alfa",
   "description": "Turn plain-language requests into effective prompts and run them with AI.",
   "type": "module",
   "license": "MIT",
