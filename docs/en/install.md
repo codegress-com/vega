@@ -2,8 +2,6 @@
 
 # Install Vega
 
-> The examples use the current source checkout. If you install `0.1.0-alfa` from npm, follow its [release documentation](https://github.com/codegress-com/vega/tree/v0.1.0-alfa).
-
 ## Install with a coding assistant
 
 Open a local chat in Codex, Claude Code, or another coding assistant that can run commands on your computer. Copy the whole block and paste it into the assistant’s chat.
@@ -22,9 +20,9 @@ folders from the official package or checkout without overwriting existing skill
 the host cannot load them, tell me.
 
 Verify vgx --version and the installed skill files. Tell me how to restart the
-assistant, open my project, and invoke the installed Vega skill for answering a
-request. Stop after setup. The chat skills use the assistant's existing login. Do not ask for API keys or make an API call to verify
-installation.
+assistant, open my project, and use $vgx-do in Codex or /vgx-do in Claude Code. Stop
+after setup. The chat skills use the assistant's existing login. Do not ask for API
+keys or make an API call to verify installation.
 ```
 
 If the assistant cannot run commands locally or cannot complete setup, follow the terminal steps below.
@@ -37,12 +35,12 @@ Open Terminal on macOS or Linux, PowerShell on Windows, or your Linux terminal i
 
 ## Install with npm
 
-1. If your version is available [on npm](https://www.npmjs.com/package/@codegress/vega), run `npm install --global @codegress/vega@alfa`. Open a new terminal and run `vgx --version`.
+1. Run `npm install --global @codegress/vega@alfa`. Open a new terminal and run `vgx --version`. The commands below require `0.1.1-alfa` or later.
 2. From the folder where you want to use Vega, run `vgx install --agent codex` or `vgx install --agent claude`.
-3. Reopen that folder in a fresh assistant session and start the skill that answers requests. For `0.1.0-alfa`, enter `$vgx-run` in Codex or `/vgx-run` in Claude Code. The skills use the assistant's existing login.
+3. Reopen that folder in a fresh assistant session. Enter `$vgx-do` in Codex or `/vgx-do` in Claude Code, followed by your request. The skills use the assistant's existing login.
 
 ## Use a source checkout
 
-With repository access, clone Vega and open a terminal in its root. Run `node bin/vgx.mjs --version` to check the source CLI. Run `npm install --global .` there if you want to use `vgx` from your own folders, then run the install command from step 2 in your own project folder. In a fresh session, enter `$vgx-do` in Codex or `/vgx-do` in Claude Code. Installing the renamed skills leaves any previously installed skills in place.
+Clone Vega and open a terminal in its root. Run `node bin/vgx.mjs --version` to check the source CLI. Run `npm install --global .` there if you want to use `vgx` from your own folders, then run the install command from step 2 in your own project folder.
 
-For terminal model calls, configure the [provider and key](../install.md#4-set-up-the-standalone-cli). Keep keys in your terminal environment. To update Vega, repeat the install and use `--update` when reinstalling managed skills. [Try a first prompt](tutorial.md).
+For terminal model calls, configure the [provider and key](../install.md#4-set-up-the-standalone-cli). Keep keys in your terminal environment. To update from `0.1.0-alfa`, repeat the npm and skill installation commands. The installer adds the new names alongside any skills you already installed. Use `--update` to refresh existing Vega-managed files. [Try a first prompt](tutorial.md).

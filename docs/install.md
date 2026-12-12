@@ -4,8 +4,6 @@
 
 Vega has two entry points. `vgx` runs in a terminal and sends AI requests to a configured provider. The `vgx-*` skills run in Codex or Claude Code with the assistant's existing login and model. You can use either on its own.
 
-> The examples below use the current source checkout. If you install `0.1.0-alfa` from npm, follow its [release documentation](https://github.com/codegress-com/vega/tree/v0.1.0-alfa).
-
 ## 1. Check Node.js
 
 Install [Node.js 22 or newer](https://nodejs.org/en/download), including npm. Open Terminal on macOS or Linux, or PowerShell on Windows. Run:
@@ -21,7 +19,7 @@ Copy a ready-to-use installation prompt in [English](en/install.md#install-with-
 
 ### From a source checkout
 
-Use a GitHub account with access to the [Vega repository](https://github.com/codegress-com/vega). Clone it, then run the source command from the new folder:
+Clone the [Vega repository](https://github.com/codegress-com/vega), then run the source command from the new folder.
 
 ```sh
 git clone https://github.com/codegress-com/vega.git
@@ -41,7 +39,7 @@ npm install --global @codegress/vega@alfa
 vgx --version
 ```
 
-If you have the release archive, run `npm install --global ./codegress-vega-0.1.0-alfa.tgz` from its folder, using the filename you downloaded.
+If you have the release archive, run `npm install --global ./codegress-vega-0.1.1-alfa.tgz` from its folder, using the filename you downloaded.
 
 ## 3. Connect your assistant
 
@@ -73,7 +71,7 @@ On Windows, use the [masked input option in PowerShell 7.1 or later](https://lea
 $env:OPENAI_API_KEY = Read-Host -MaskInput 'OpenAI API key'
 ```
 
-Then try `vgx rewrite "Draft a one-sentence welcome for a new teammate."` in that terminal. You should get a rewritten prompt. See [model configuration](cli.md#model-configuration) for custom endpoints and separate models.
+Then try `vgx do --show-prompt "Draft a one-sentence welcome for a new teammate."` in that terminal. Vega displays the rewritten prompt and returns the welcome message. Use `vgx rewrite` to prepare a reusable prompt. See [model configuration](cli.md#model-configuration) for custom endpoints and separate models.
 
 ## Update Vega
 

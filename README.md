@@ -15,9 +15,9 @@ Turn a rough request into a clearer prompt and use it to get an answer. Refine t
 
 ## Get started
 
-The commands in this guide are available in the [source checkout](docs/en/install.md#use-a-source-checkout). For the published `0.1.0-alfa` package, use its [release documentation](https://github.com/codegress-com/vega/tree/v0.1.0-alfa).
+Install the alpha with `npm install --global @codegress/vega@alfa`. Version `0.1.1-alfa` introduces `vgx do`, `vgx rewrite`, `vgx check`, and `vgx suggest-technique`. [See what changed](CHANGELOG.md#011-alfa).
 
-1. [Install the alpha](docs/en/install.md) from a terminal or [copy an installation prompt](docs/en/install.md#install-with-a-coding-assistant).
+1. [Connect Vega to your assistant](docs/en/install.md#install-with-npm) or [copy an installation prompt](docs/en/install.md#install-with-a-coding-assistant).
 2. [Turn meeting notes into a task table](docs/en/tutorial.md).
 3. [Find help with your own work](docs/en/how-to.md).
 

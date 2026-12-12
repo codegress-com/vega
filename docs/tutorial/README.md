@@ -34,7 +34,7 @@ Check that Klára and “by Friday” come from the notes, the room row marks bo
 To try the same task from the terminal, run the following in a Vega checkout. Use `vgx` in place of `node bin/vgx.mjs` if you installed it globally.
 
 ```sh
-node bin/vgx.mjs run --show-prompt --context docs/tutorial/meeting-notes.txt "Create a table with columns Task, Owner, and Due. Include only explicitly agreed tasks. Use 'Not specified' for missing values. Keep relative deadlines as written."
+node bin/vgx.mjs do --show-prompt --context docs/tutorial/meeting-notes.txt "Create a table with columns Task, Owner, and Due. Include only explicitly agreed tasks. Use 'Not specified' for missing values. Keep relative deadlines as written."
 ```
 
 The rewritten prompt appears on stderr and the table appears on stdout. In an interactive chat, you can ask Vega to show the rewritten prompt.
