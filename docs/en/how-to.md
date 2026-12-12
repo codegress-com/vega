@@ -4,11 +4,11 @@
 
 ## Save a prompt for next time
 
-Ask `vgx-improve` to turn your request into a reusable prompt with a placeholder for the source material. Keep the output format and the rules that prevent invented values. Run it on a second example before sharing.
+Ask `vgx-rewrite` to turn your request into a reusable prompt with a placeholder for the source material. Keep the output format and the rules that prevent invented values. Run it on a second example before sharing.
 
 ## Compare two drafts
 
-Run `vgx compare --file prompt-a.txt --against prompt-b.txt` from the folder containing both drafts. Review the differences and suggested test, then try both prompts on the same input. Use `vgx validate --file draft.txt` for findings on one draft.
+Run `vgx compare --file prompt-a.txt --against prompt-b.txt` from the folder containing both drafts. Review the differences and suggested test, then try both prompts on the same input. Use `vgx check --file draft.txt` for findings on one draft.
 
 ## Recover from missing input or a provider error
 

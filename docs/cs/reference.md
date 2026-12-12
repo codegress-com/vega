@@ -8,10 +8,10 @@ V Codexu zadejte před název dovednosti `$`, v Claude Code použijte `/`. Ostat
 
 | Dovednost | Účel |
 | --- | --- |
-| `vgx-run` | Upřesní zadání a zodpoví ho v aktuálním chatu. |
-| `vgx-improve` | Vrátí prompt k opakovanému použití. |
-| `vgx-validate` | Najde nedostatky v jednom promptu a navrhne opravy. |
-| `vgx-recommend` | Doporučí techniku tvorby promptu a ukáže příklad. |
+| `vgx-do` | Upřesní zadání a zodpoví ho v aktuálním chatu. |
+| `vgx-rewrite` | Vrátí prompt k opakovanému použití. |
+| `vgx-check` | Najde nedostatky v jednom promptu a navrhne opravy. |
+| `vgx-suggest-technique` | Doporučí techniku tvorby promptu a ukáže příklad. |
 | `vgx-coach` | Sestaví prompt pomocí postupných otázek. |
 | `vgx-compare` | Porovná dva prompty pro stejný úkol a navrhne společnou zkoušku. |
 
@@ -19,13 +19,15 @@ V Codexu zadejte před název dovednosti `$`, v Claude Code použijte `/`. Ostat
 
 | Příkaz | Výsledek |
 | --- | --- |
-| `vgx run "Zadání"` | Zpřesněný prompt a při dostatku podkladů odpověď |
-| `vgx improve "Zadání"` | Opakovaně použitelný prompt |
-| `vgx validate --file draft.txt` | Nálezy a návrhy oprav |
-| `vgx recommend "Úkol"` | Technika pro tvorbu promptu a příklad |
+| `vgx do "Zadání"` | Odpověď podle zpřesněného promptu. Prompt zobrazíte volbou `--show-prompt`. |
+| `vgx rewrite "Zadání"` | Opakovaně použitelný prompt |
+| `vgx check --file draft.txt` | Nálezy a návrhy oprav |
+| `vgx suggest-technique "Úkol"` | Technika pro tvorbu promptu a příklad |
 | `vgx coach "Zadání"` | Prompt připravený pomocí otázek |
 | `vgx compare --file a.txt --against b.txt` | Rozdíly a navržená zkouška |
 | `vgx install --agent HOST [--user] [--update]` | Nainstaluje dovednosti pro `codex` nebo `claude`. |
+
+Dosavadní příkazy `run`, `improve`, `validate` a `recommend` dál fungují jako aliasy.
 
 ## Parametry příkazů
 
@@ -34,8 +36,8 @@ V Codexu zadejte před název dovednosti `$`, v Claude Code použijte `/`. Ostat
 | `--file PATH` | Načte zadání ze souboru v UTF-8. |
 | `--context PATH` | Přiloží soubor s podklady v UTF-8. Volbu lze opakovat. |
 | `--json` | Zapíše strukturovaný výstup na stdout. Otázky režimu coach stále míří na stderr. |
-| `--show-prompt` | Vypíše upravený prompt na stderr před odpovědí modelu. Pouze u `run`. |
-| `--max-output-tokens N` | Určí limit odpovědi pro `run`. Výchozí hodnota je 4096. |
+| `--show-prompt` | Vypíše upravený prompt na stderr před odpovědí modelu. Pouze u `do`. |
+| `--max-output-tokens N` | Určí limit odpovědi pro `do`. Výchozí hodnota je 4096. |
 | `--against PATH` | Určí soubor s druhým promptem pro `compare`. |
 | `--agent HOST` | Vybere `codex` nebo `claude` pro `install`. |
 | `--user` | Nainstaluje dovednosti do domovské složky místo aktuálního projektu. |
@@ -53,7 +55,7 @@ Zadání předejte jako text, pomocí `--file` nebo přes standardní vstup. Př
 | `VGX_API_KEY` | Klíč pro poskytovatele nastaveného ve Veze |
 | `VGX_BASE_URL` | Základní adresa před `/chat/completions`. Výchozí je `https://api.openai.com/v1`. Použijte HTTPS, případně HTTP pro místní adresu loopback. |
 | `VGX_MODEL` | Model pro tvorbu promptu a ve výchozím nastavení i pro odpověď. Výchozí je `gpt-5-mini`. |
-| `VGX_EXECUTOR_MODEL` | Volitelný model pro odpověď v režimu `run` |
+| `VGX_EXECUTOR_MODEL` | Volitelný model pro odpověď v režimu `do` |
 | `VGX_TIMEOUT_MS` | Časový limit požadavku v milisekundách. Výchozí hodnota je 60000. |
 
 ## Výstup JSON
@@ -62,10 +64,10 @@ Příkazy využívající model vracejí při úspěchu `status: "ok"` nebo při
 
 | Příkaz | Pole |
 | --- | --- |
-| `run` | `prompt`, `technique`, `assumptions`, `questions`, `answer` |
-| `improve` | `prompt`, `technique`, `assumptions`, `questions` |
-| `validate` | `checks` (`criterion`, `status`, `reason`, `fix`) |
-| `recommend` | `primary`, `secondary`, `reason`, `example` |
+| `do` | `prompt`, `technique`, `assumptions`, `questions`, `answer` |
+| `rewrite` | `prompt`, `technique`, `assumptions`, `questions` |
+| `check` | `checks` (`criterion`, `status`, `reason`, `fix`) |
+| `suggest-technique` | `primary`, `secondary`, `reason`, `example` |
 | `coach` | `question`, `prompt`, `summary`, `assumptions` |
 | `compare` | `verdict`, `reason`, `differences`, `test` |
 | `install` | `root`, `skills` |

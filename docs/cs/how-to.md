@@ -4,11 +4,11 @@
 
 ## Uložte si prompt pro příště
 
-Požádejte `vgx-improve`, aby vytvořil opakovaně použitelný prompt s místem pro doplnění podkladů. Zachovejte výstupní formát i pravidla proti domýšlení údajů. Před sdílením jej zkuste na druhém příkladu.
+Požádejte `vgx-rewrite`, aby vytvořil opakovaně použitelný prompt s místem pro doplnění podkladů. Zachovejte výstupní formát i pravidla proti domýšlení údajů. Před sdílením jej zkuste na druhém příkladu.
 
 ## Porovnejte dvě verze
 
-Ve složce s oběma verzemi spusťte `vgx compare --file prompt-a.txt --against prompt-b.txt`. Projděte rozdíly a navrženou zkoušku a potom zkuste oba prompty na stejném vstupu. Pro posouzení jedné verze použijte `vgx validate --file draft.txt`.
+Ve složce s oběma verzemi spusťte `vgx compare --file prompt-a.txt --against prompt-b.txt`. Projděte rozdíly a navrženou zkoušku a potom zkuste oba prompty na stejném vstupu. Pro posouzení jedné verze použijte `vgx check --file draft.txt`.
 
 ## Vyřešte chybějící údaje nebo potíže s modelem
 

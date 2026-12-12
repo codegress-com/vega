@@ -1,5 +1,5 @@
 ---
-name: vgx-recommend
+name: vgx-suggest-technique
 description: Recommend a prompting technique for a concrete task and demonstrate it with a short example. Use when the user asks which approach fits.
 ---
 <!-- Managed by Vega. -->
