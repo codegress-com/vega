@@ -10,7 +10,7 @@ Otevřete místní relaci v Codexu, Claude Code nebo jiném asistentovi, který 
 Nainstaluj Vegu a připoj ji k tomuto asistentovi v právě otevřené složce projektu. Ověř
 Node.js 22+ a npm. Pokud nevíš, o kterou složku jde, zeptej se.
 
-Spusť npm install --global @codegress/vega@latest. Když balíček není dostupný a mám
+Spusť npm install --global @codegress/vega@alfa. Když balíček není dostupný a mám
 oficiální kopii Vegy, místo příkazu vgx použij node s úplnou cestou k jejímu
 bin/vgx.mjs. Ze složky mého projektu spusť vgx install --agent codex pro Codex nebo vgx
 install --agent claude pro Claude Code. U jiného asistenta ověř podporu SKILL.md a
@@ -34,7 +34,7 @@ Na macOS a Linuxu otevřete Terminál, ve Windows PowerShell, nebo terminál Lin
 
 ## Instalace přes npm
 
-1. Pokud je vaše verze [dostupná na npm](https://www.npmjs.com/package/@codegress/vega), spusťte `npm install --global @codegress/vega`. Otevřete nový terminál a spusťte `vgx --version`.
+1. Pokud je vaše verze [dostupná na npm](https://www.npmjs.com/package/@codegress/vega), spusťte `npm install --global @codegress/vega@alfa`. Otevřete nový terminál a spusťte `vgx --version`.
 2. Ve složce, kde chcete Vegu používat, spusťte `vgx install --agent codex` nebo `vgx install --agent claude`.
 3. Složku otevřete v nové relaci asistenta. V Codexu použijte `$vgx-run`, v Claude Code `/vgx-run`. Dovednosti využívají vaše stávající přihlášení k asistentovi.
 

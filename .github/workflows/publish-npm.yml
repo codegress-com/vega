@@ -39,4 +39,6 @@ jobs:
       - name: Publish with npm trusted publishing
         env:
           NPM_CONFIG_PROVENANCE: ${{ github.event.repository.visibility == 'public' }}
-        run: npm publish --access public --ignore-scripts
+        run: |
+          vega_npm_tag="$(node scripts/release-channel.mjs)"
+          npm publish --access public --ignore-scripts --tag "$vega_npm_tag"

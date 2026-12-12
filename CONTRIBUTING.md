@@ -1,6 +1,6 @@
-# Get help or share feedback
+# Report issues and share feedback
 
-Use GitHub Issues to ask a question, report a problem, or propose a change. Check for an existing issue before opening a new one and add relevant information there when it covers the same topic. [Search existing issues](https://github.com/codegress-com/vega/issues)
+Vega maintainers handle all repository changes and pull requests. Use GitHub Issues to ask a question, report a problem, or propose a change. Check for an existing issue before opening a new one and add relevant information there when it covers the same topic. [Search existing issues](https://github.com/codegress-com/vega/issues)
 
 | What you need | What to include |
 | --- | --- |
@@ -10,8 +10,8 @@ Use GitHub Issues to ask a question, report a problem, or propose a change. Chec
 
 Write in English. Share relevant excerpts and remove credentials and personal information. For a security concern, follow the [security reporting instructions](SECURITY.md).
 
-## Maintainers
+## Maintainer workflow
 
-Start from `main` on a topic branch and open a pull request. Run `npm run check`. Record the commands, environments, and scenarios covered. When behavior changes, update the affected guides and link them in the pull request. Resolve review conversations and wait for CI before squash-merging.
+Start from `main` on a topic branch and open a pull request. Run `npm run check`. Record the commands, environments, and scenarios covered. When behavior changes, update the affected guides and link them in the pull request. Resolve review conversations and wait for the **Required CI** check before squash-merging.
 
 [Development and release process](docs/development.md) · [Engineering policy](policies/engineering.md)

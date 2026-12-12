@@ -35,11 +35,11 @@ The version and help should print without a model key. To install the source che
 Once a version is [published to the registry](https://www.npmjs.com/package/@codegress/vega), install it and open a fresh terminal:
 
 ```sh
-npm install --global @codegress/vega
+npm install --global @codegress/vega@alfa
 vgx --version
 ```
 
-Before the first registry release, use a source checkout. If you have the release archive, run `npm install --global ./codegress-vega-0.1.0.tgz` from its folder, using the filename you downloaded.
+Before the first registry release, use a source checkout. If you have the release archive, run `npm install --global ./codegress-vega-0.1.0-alfa.tgz` from its folder, using the filename you downloaded.
 
 ## 3. Connect your assistant
 

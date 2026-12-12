@@ -1,6 +1,6 @@
 {
   "name": "@codegress/vega",
-  "version": "0.1.0",
+  "version": "0.1.0-alfa",
   "description": "Turn plain-language requests into effective prompts and run them with AI.",
   "type": "module",
   "license": "MIT",
@@ -19,10 +19,11 @@
   "scripts": {
     "test": "node --test",
     "test:package": "node scripts/package-smoke.mjs",
-    "check": "npm test && npm run test:package"
+    "check": "node scripts/release-channel.mjs && npm test && npm run test:package"
   },
   "publishConfig": {
     "access": "public",
+    "tag": "alfa",
     "registry": "https://registry.npmjs.org/"
   }
 }

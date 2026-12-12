@@ -6,7 +6,7 @@
 
 | Symptom | What to check |
 | --- | --- |
-| npm reports `E404` for `@codegress/vega` | Check whether a version is published. If you have repository access, use the [source instructions](install.md#from-a-source-checkout). |
+| npm reports `E404` for `@codegress/vega@alfa` | Check whether a version is published. If you have repository access, use the [source instructions](install.md#from-a-source-checkout). |
 | The terminal cannot find `vgx` | Open a fresh terminal and try `vgx --version`. If you installed from a checkout, check that you ran `npm install --global .` there. You can also run `node bin/vgx.mjs --version` from the checkout. |
 | The assistant cannot find `vgx-run` | Install from the same folder the assistant opened, or use `--user`. Start a fresh session. Use `$vgx-run` in Codex and `/vgx-run` in Claude Code. |
 | The installer reports an existing file | Rerun with `--update` if Vega manages the file and you want to replace it. Move a conflicting custom or edited copy somewhere else to preserve it. |
