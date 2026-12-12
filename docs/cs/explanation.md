@@ -6,4 +6,10 @@ Příkaz `run` nejprve sestaví prompt ze zadání a dodaných podkladů. Jakmil
 
 V asistentovi využívají dovednosti jeho stávající relaci s modelem. V terminálu Vega posílá zadání i připojený text nastavenému poskytovateli. Používejte jen materiály, které mu smíte předat. Než podle odpovědi začnete jednat, zkontrolujte ji proti podkladům.
 
+## Kdy se vyplatí zadání zpřesnit
+
+U běžné zprávy, u které znáte sdělení, příjemce i tón, začněte přímým zadáním. Vegu použijte, když pracujete s podklady, připravujete rozhodnutí nebo byste požadovaný výstup vysvětlovali v několika kolech. Přiložte podklady a uveďte fakta či omezení, na kterých záleží.
+
+Pro opakovanou práci vytvořte šablonu pomocí `improve`. Zkuste ji na běžném vstupu i na příkladu s chybějícím údajem. Porovnejte čas do použitelného výsledku včetně oprav. Úspěšný příkaz `run` v terminálu volá model dvakrát, což může u jednoduchého úkolu přidat čas a tokeny.
+
 [Jak Vega vybírá techniku pro tvorbu promptu v angličtině](../prompting.md)

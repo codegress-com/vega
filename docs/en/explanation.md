@@ -6,4 +6,10 @@ In `run`, Vega first designs a prompt from your request and supplied context. On
 
 In the assistant, the skills use the assistant's model session. In the terminal, Vega sends your request and any attached text to the configured provider. Use only material you are allowed to share with that provider. Check the answer against the source before acting on it.
 
+## When the extra step helps
+
+Use a direct request for everyday writing when you already know the message, recipient, and tone. Use Vega when your task involves source material, a decision, or an output you would otherwise need to explain in several turns. Give it the source and say which facts or constraints matter.
+
+For recurring work, use `improve` to create a template. Try it on a typical input and on one with a missing detail. Compare the time to a usable result, including revisions. In the terminal, a successful `run` uses two model requests, which can add time and tokens to a simple task.
+
 [How Vega chooses a prompting technique](../prompting.md)
