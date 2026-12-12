@@ -2,6 +2,21 @@
 
 # Vega reference
 
+## Chat skills
+
+In Codex, put `$` before the skill name. In Claude Code, put `/` before it. Other compatible assistants use their own skill picker or syntax.
+
+| Skill | Purpose |
+| --- | --- |
+| `vgx-run` | Rewrite a request and answer it in the current chat. |
+| `vgx-improve` | Return a reusable prompt. |
+| `vgx-validate` | Review one prompt for shortcomings and suggest fixes. |
+| `vgx-recommend` | Suggest a prompting technique and demonstrate it with an example. |
+| `vgx-coach` | Build a prompt one question at a time. |
+| `vgx-compare` | Compare two prompts for the same task and suggest a fair test. |
+
+## Terminal commands
+
 | Command | Result |
 | --- | --- |
 | `vgx run "Request"` | A refined prompt followed by an answer when the input is sufficient |
@@ -10,8 +25,25 @@
 | `vgx recommend "Task"` | A prompting technique and example |
 | `vgx coach "Request"` | A prompt prepared through questions |
 | `vgx compare --file a.txt --against b.txt` | Differences and a proposed test |
+| `vgx install --agent HOST [--user] [--update]` | Install skills for `codex` or `claude`. |
 
-Use `--context PATH` for supporting text and `--show-prompt` with `run` to see the rewritten prompt. For automation, `--json` produces structured output. Exit code `2` means `run` or `improve` needs more input. Run `vgx --help` for current options. The [full CLI reference](../cli.md) covers provider configuration, output, and exit codes.
+## Command options
+
+| Command | Purpose |
+| --- | --- |
+| `--file PATH` | Read the request from a UTF-8 file. |
+| `--context PATH` | Attach a UTF-8 reference file. Repeat for more files. |
+| `--json` | Print structured output on stdout. In coach mode questions still go to stderr. |
+| `--show-prompt` | Print the rewritten prompt on stderr before the model answers. Only for `run`. |
+| `--max-output-tokens N` | Set the answer budget for `run`. Defaults to 4096. |
+| `--against PATH` | Supply the second prompt file for `compare`. |
+| `--agent HOST` | Choose `codex` or `claude` for `install`. |
+| `--user` | Install skills in the home directory instead of the current project. |
+| `--update` | Allow installation to replace existing Vega-managed skill files. |
+| `-h, --help` | Show help. The top-level `help` command works too. |
+| `-v, --version` | Print the installed version. |
+
+Provide the request as text, with `--file`, or on stdin. `coach` needs initial text or a file and reads subsequent answers from stdin. Put `--` before positional text that begins with a hyphen. The combined input limit is 120,000 characters. Exit code `0` means a result was produced, `1` indicates an error, and `2` means Vega needs more input. Validation can report findings with code `0`.
 
 ## Terminal provider settings
 
@@ -19,6 +51,25 @@ Use `--context PATH` for supporting text and `--show-prompt` with `run` to see t
 | --- | --- |
 | `OPENAI_API_KEY` | OpenAI key when `VGX_API_KEY` is absent and the endpoint belongs to OpenAI |
 | `VGX_API_KEY` | Key Vega should use for its configured endpoint |
-| `VGX_BASE_URL` | Base URL for an OpenAI-compatible provider |
-| `VGX_MODEL` | Model used for prompt design and, by default, for the answer |
+| `VGX_BASE_URL` | Base URL before `/chat/completions`. Defaults to `https://api.openai.com/v1`. Use HTTPS, or HTTP on loopback. |
+| `VGX_MODEL` | Model used for prompt design and, by default, for the answer. Defaults to `gpt-5-mini`. |
 | `VGX_EXECUTOR_MODEL` | Optional model for the answer in `run` |
+| `VGX_TIMEOUT_MS` | Request timeout in milliseconds. Defaults to 60000. |
+
+## JSON output
+
+AI commands include `status: "ok"` on success or `status: "needs-input"` with `questions`. The table lists the main result fields.
+
+| Command | Fields |
+| --- | --- |
+| `run` | `prompt`, `technique`, `assumptions`, `questions`, `answer` |
+| `improve` | `prompt`, `technique`, `assumptions`, `questions` |
+| `validate` | `checks` (`criterion`, `status`, `reason`, `fix`) |
+| `recommend` | `primary`, `secondary`, `reason`, `example` |
+| `coach` | `question`, `prompt`, `summary`, `assumptions` |
+| `compare` | `verdict`, `reason`, `differences`, `test` |
+| `install` | `root`, `skills` |
+
+## Development checks
+
+From a Vega checkout, `npm test` runs CLI tests, `npm run test:package` checks installation from a packed archive, and `npm run check` runs both. See the [JSON result fields](../cli.md#output-and-exit-codes)..
