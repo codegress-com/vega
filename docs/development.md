@@ -35,20 +35,22 @@ The npm archive includes the CLI, skills, brand assets, and reader documentation
 
 ## Publish to npm
 
+Alpha versions end in `-alfa` or `-alfa.<n>` and use the npm tag `alfa`. Install them with `npm install --global @codegress/vega@alfa`. A stable version uses `latest`. Set `publishConfig.tag` alongside the package version and lockfile. CI checks the pairing before the publishing job can run.
+
 ### First release
 
 1. Sign in with an npm account that can publish to `@codegress`. Run `npm login --registry https://registry.npmjs.org/` on the workstation.
 2. On the exact release revision of `main`, run `npm ci --ignore-scripts`, `npm run check`, and `npm pack --dry-run --ignore-scripts`. Review the archive contents.
-3. If the npm package name is new, use npm 11.15 or later to stage a bootstrap candidate. Create a minimal `package.json` in a temporary directory with name `@codegress/vega`, version `0.0.1-bootstrap.0`, and license `MIT`. Run `npm stage publish <directory> --tag stage --access public --ignore-scripts`. npm creates the public `0.0.0-stage` placeholder needed for Trusted Publishing. Leave the bootstrap candidate staged so the stable version can be published by GitHub Actions. [npm staged publishing](https://docs.npmjs.com/staged-publishing/)
+3. If the npm package name is new, use npm 11.15 or later to stage a bootstrap candidate. Create a minimal `package.json` in a temporary directory with name `@codegress/vega`, version `0.0.1-bootstrap.0`, and license `MIT`. Run `npm stage publish <directory> --tag stage --access public --ignore-scripts`. npm creates the public `0.0.0-stage` placeholder needed for Trusted Publishing. Leave the bootstrap candidate staged so the first release can be published by GitHub Actions. [npm staged publishing](https://docs.npmjs.com/staged-publishing/)
 4. In the npm package settings, authorize a GitHub Actions trusted publisher. Use organization `codegress-com`, repository `vega`, and workflow filename `publish-npm.yml`. Leave the environment field empty and enable direct publishing.
 5. On GitHub, run **Publish npm package** from `main` with **publish** checked. Complete the first successful workflow publish within two days so npm can validate the connection. [npm connection expiry](https://docs.npmjs.com/trusted-publishers/#trusted-publisher-configuration-expiry)
-6. Verify that `npm view @codegress/vega dist-tags.latest` reports the stable release. Install it from the registry in a clean npm prefix and run `vgx --version` and `vgx --help`. If you created a bootstrap candidate, find it with `npm stage list @codegress/vega` and reject that staged candidate with `npm stage reject <stage-id>`. Publish the corresponding GitHub release.
+6. Verify that `npm view @codegress/vega dist-tags.alfa` reports the alpha version. Install `@codegress/vega@alfa` from the registry in a clean npm prefix and run `vgx --version` and `vgx --help`. If you created a bootstrap candidate, find it with `npm stage list @codegress/vega` and reject that staged candidate with `npm stage reject <stage-id>`. Publish the corresponding GitHub release.
 
 ### Later releases
 
 Update the changelog and run `npm version <version> --no-git-tag-version` in a release branch. After the pull request merges into `main`, open **Actions → Publish npm package → Run workflow** and select `main`. Leave **publish** unchecked to verify the release. Check **publish** to publish after verification with npm trusted publishing. Provenance is enabled for a public GitHub repository.
 
-Confirm the registry version with `npm view @codegress/vega version`. Create the matching tag and publish the GitHub release with the changelog entry. [npm trusted publishing documentation](https://docs.npmjs.com/trusted-publishers/)
+Confirm the registry version with `npm view @codegress/vega dist-tags`. Create the matching tag and publish the GitHub release with the changelog entry. [npm trusted publishing documentation](https://docs.npmjs.com/trusted-publishers/)
 
 [Contributing](../CONTRIBUTING.md) · [Engineering policy](../policies/engineering.md)
 

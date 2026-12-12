@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0
+## 0.1.0-alfa
 
 - Added `vgx run` for two-stage prompt rewriting and execution.
 - Added prompt rewriting, validation, technique recommendations, interactive coaching, and prompt comparison.

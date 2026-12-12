@@ -39,3 +39,15 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts
       - run: npm run check
+
+  required:
+    name: Required CI
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require all verification jobs to pass
+        env:
+          VEGA_VERIFY_RESULT: ${{ needs.verify.result }}
+        run: test "$VEGA_VERIFY_RESULT" = success
