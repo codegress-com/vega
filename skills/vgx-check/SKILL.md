@@ -1,5 +1,5 @@
 ---
-name: vgx-validate
+name: vgx-check
 description: Review an existing prompt for clarity, evidence, format, constraints, and efficiency. Use when the user wants actionable findings on a prompt.
 ---
 <!-- Managed by Vega. -->

@@ -1,5 +1,5 @@
 ---
-name: vgx-improve
+name: vgx-rewrite
 description: Rewrite a raw task or rough prompt as a concise, reusable prompt without executing it. Use when the user wants a better version to copy or reuse.
 ---
 <!-- Managed by Vega. -->

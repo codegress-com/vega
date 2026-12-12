@@ -2,7 +2,7 @@
 
 # Vega walkthrough session
 
-These excerpts are from three separate live requests with Codex CLI 0.146.0 on macOS, using Vega revision `4b0dc6e`. Each request ran in a temporary folder with the Codex skills installed. The notes and names are synthetic. Below are the original Czech prompts and final replies.
+These excerpts are from three separate live requests with Codex CLI 0.146.0 on macOS, using Vega revision `4b0dc6e`. Each request ran in a temporary folder with the Codex skills installed. The notes and names are synthetic. Below are the original Czech prompts and final replies. The skill recorded as `vgx-run` is now called `vgx-do`.
 
 ## First request
 

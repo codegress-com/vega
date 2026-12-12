@@ -10,9 +10,9 @@ Follow the [installation guide](../install.md). To follow the chat example, star
 
 ## 2. Try your first request
 
-In Codex, paste the following request. In Claude Code, start it with `/vgx-run`.
+In Codex, paste the following request. In Claude Code, start it with `/vgx-do`.
 
-> $vgx-run Turn these notes into a table with columns Task, Owner, and Due. Use “Not specified” for missing values. Notes: Klára will send the draft by Friday. The room reservation needs to be checked. The launch date is still undecided.
+> $vgx-do Turn these notes into a table with columns Task, Owner, and Due. Use “Not specified” for missing values. Notes: Klára will send the draft by Friday. The room reservation needs to be checked. The launch date is still undecided.
 
 Look for the draft and room reservation. The [first live run](session.md#first-request) also turned the unresolved launch date into a new task. Check the table against the notes before using it.
 
@@ -41,6 +41,6 @@ The rewritten prompt appears on stderr and the table appears on stdout. In an in
 
 ## 4. Save the prompt for next time
 
-Ask `vgx-improve` to rewrite your refined request as a reusable prompt with a placeholder for the notes. When you need help deciding what a larger report is for, start with `vgx-coach`. In the [coaching example](session.md#coaching-example), Vega asked what decision the monthly report should help the team lead make.
+Ask `vgx-rewrite` to rewrite your refined request as a reusable prompt with a placeholder for the notes. When you need help deciding what a larger report is for, start with `vgx-coach`. In the [coaching example](session.md#coaching-example), Vega asked what decision the monthly report should help the team lead make.
 
 [Choose another workflow](../user-guide.md) · [Explore prompting techniques](../prompting.md)

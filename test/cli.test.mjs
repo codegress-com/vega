@@ -54,18 +54,18 @@ async function fixture(t, ...replies) {
   return { requests, env: { VGX_BASE_URL: `http://127.0.0.1:${server.address().port}/v1/` } };
 }
 
-test('run uses two calls, preserving the original task and verbatim context', async (t) => {
+test('do uses two calls, preserving the original task and verbatim context', async (t) => {
   const { requests, env } = await fixture(t, draft, 'Krátké shrnutí.');
   const cwd = await workspace(t);
   const text = 'Poznámky k jednání\n\n';
   await writeFile(join(cwd, 'notes.txt'), text);
   const result = await run([
-    'run', '--json', '--show-prompt', '--max-output-tokens', '900', '--context', 'notes.txt',
+    'do', '--json', '--show-prompt', '--max-output-tokens', '900', '--context', 'notes.txt',
   ], { cwd, env: { ...env, VGX_MODEL: 'editor', VGX_EXECUTOR_MODEL: 'writer', VGX_API_KEY: 'test-key' },
     stdin: 'Shrň poznámky.\n' });
   assert.equal(result.code, 0, result.stderr);
   assert.deepEqual(JSON.parse(result.stdout), { status: 'ok', ...draft, answer: 'Krátké shrnutí.' });
-  assert.match(result.stderr, /Draft a short neutral summary/);
+  assert.equal(result.stderr, `${draft.prompt}\n`);
   assert.equal(requests.length, 2);
   assert.equal(requests[0].path, '/v1/chat/completions');
   assert.equal(requests[0].headers.authorization, 'Bearer test-key');
@@ -83,17 +83,17 @@ test('run uses two calls, preserving the original task and verbatim context', as
   });
 });
 
-test('essential gaps stop run before the answer request', async (t) => {
+test('essential gaps stop do before the answer request', async (t) => {
   const { requests, env } = await fixture(t, { ...draft, prompt: '', questions: ['Which source should I use?'] });
-  const result = await run(['run', '--json', 'Summarize the attachment.'], { env });
+  const result = await run(['do', '--json', 'Summarize the attachment.'], { env });
   assert.equal(result.code, 2);
   assert.deepEqual(JSON.parse(result.stdout).questions, ['Which source should I use?']);
   assert.equal(requests.length, 1);
 });
 
-test('improve emits only the prompt and omits unrelated model fields', async (t) => {
+test('rewrite emits only the prompt and omits unrelated model fields', async (t) => {
   const { requests, env } = await fixture(t, { ...draft, status: 'wrong', answer: 'unwanted' });
-  const result = await run(['improve', '--json', 'Summarize these notes.'], { env });
+  const result = await run(['rewrite', '--json', 'Summarize these notes.'], { env });
   assert.equal(result.code, 0, result.stderr);
   assert.deepEqual(JSON.parse(result.stdout), { status: 'ok', ...draft });
   assert.equal(requests.length, 1);
@@ -114,7 +114,7 @@ test('coach sends the answer and returns a prompt without executing it', async (
   ]);
 });
 
-test('validate, recommend, and compare return their mode-specific results', async (t) => {
+test('check, suggest-technique, and compare return their mode-specific results', async (t) => {
   const checks = ['goal', 'context', 'inputs', 'constraints', 'output', 'verification', 'efficiency']
     .map((criterion) => ({ criterion, status: 'pass', reason: 'Sufficient for this task.', fix: '' }));
   const recommendation = { primary: 'examples', secondary: '', reason: 'Shows exact style.', example: 'A → B' };
@@ -122,8 +122,8 @@ test('validate, recommend, and compare return their mode-specific results', asyn
   const { requests, env } = await fixture(t, { checks }, recommendation, comparison);
   const cwd = await workspace(t);
   await writeFile(join(cwd, 'b.txt'), 'Summarize notes in two bullets.');
-  const validation = await run(['validate', '--json', draft.prompt], { env });
-  const choice = await run(['recommend', '--json', draft.prompt], { env });
+  const validation = await run(['check', '--json', draft.prompt], { env });
+  const choice = await run(['suggest-technique', '--json', draft.prompt], { env });
   const evaluation = await run(['compare', '--json', '--against', 'b.txt', draft.prompt], { env, cwd });
   assert.deepEqual(JSON.parse(validation.stdout).checks, checks);
   assert.deepEqual(JSON.parse(choice.stdout), { status: 'ok', ...recommendation });
@@ -133,11 +133,31 @@ test('validate, recommend, and compare return their mode-specific results', asyn
   });
 });
 
+test('previous command names remain CLI aliases', async (t) => {
+  const checks = ['goal', 'context', 'inputs', 'constraints', 'output', 'verification', 'efficiency']
+    .map((criterion) => ({ criterion, status: 'pass', reason: 'Sufficient for this task.', fix: '' }));
+  const recommendation = { primary: 'direct', secondary: '', reason: 'The task is clear.', example: 'Summarize in a sentence.' };
+  const { requests, env } = await fixture(t, draft, 'Summary.', draft, { checks }, recommendation);
+  const cases = [
+    [['run', '--show-prompt'], { ...draft, answer: 'Summary.' }, `${draft.prompt}\n`],
+    [['improve'], draft, ''],
+    [['validate'], { checks }, ''],
+    [['recommend'], recommendation, ''],
+  ];
+  for (const [command, result, stderr] of cases) {
+    const output = await run([...command, '--json', 'Summarize these notes.'], { env });
+    assert.equal(output.code, 0, output.stderr);
+    assert.deepEqual(JSON.parse(output.stdout), { status: 'ok', ...result });
+    assert.equal(output.stderr, stderr);
+  }
+  assert.equal(requests.length, 5);
+});
+
 test('bad model responses never launch execution', async (t) => {
   const { requests, env } = await fixture(t, { ...draft, technique: 'unknown' },
     { choice: { finish_reason: 'content_filter' } }, 'invalid JSON');
-  for (const message of [/invalid improve result/, /declined/, /invalid JSON/]) {
-    const result = await run(['run', 'Summarize this.'], { env });
+  for (const message of [/invalid rewrite result/, /declined/, /invalid JSON/]) {
+    const result = await run(['do', 'Summarize this.'], { env });
     assert.equal(result.code, 1);
     assert.equal(result.stdout, '');
     assert.match(result.stderr, message);
@@ -150,7 +170,7 @@ test('custom endpoints never receive an implicit OpenAI key or follow redirects'
   const { requests, env } = await fixture(t, {
     http: 307, headers: { location: `${target.env.VGX_BASE_URL}chat/completions` },
   });
-  const result = await run(['improve', 'Improve this.'], { env: { ...env, OPENAI_API_KEY: 'only-for-openai' } });
+  const result = await run(['rewrite', 'Improve this.'], { env: { ...env, OPENAI_API_KEY: 'only-for-openai' } });
   assert.equal(result.code, 1);
   assert.match(result.stderr, /HTTP 307/);
   assert.equal(requests[0].headers.authorization, undefined);
@@ -158,21 +178,21 @@ test('custom endpoints never receive an implicit OpenAI key or follow redirects'
 });
 
 test('missing credentials, invalid argument combinations, and oversized input are reported', async () => {
-  assert.match((await run(['run', 'Write an answer.'])).stderr, /Set OPENAI_API_KEY/);
-  assert.match((await run(['run', '--file', 'unused', 'Write an answer.'])).stderr, /argument text or --file/);
-  assert.match((await run(['run', '--max-output-tokens', '0', 'Write an answer.'])).stderr, /positive integer/);
-  assert.match((await run(['improve'], { stdin: 'x'.repeat(120_001) })).stderr, /exceeds 120000/);
+  assert.match((await run(['do', 'Write an answer.'])).stderr, /Set OPENAI_API_KEY/);
+  assert.match((await run(['do', '--file', 'unused', 'Write an answer.'])).stderr, /argument text or --file/);
+  assert.match((await run(['do', '--max-output-tokens', '0', 'Write an answer.'])).stderr, /positive integer/);
+  assert.match((await run(['rewrite'], { stdin: 'x'.repeat(120_001) })).stderr, /exceeds 120000/);
 });
 
 test('installation is repeatable and protects existing files', async (t) => {
   const cwd = await workspace(t);
-  const file = join(cwd, '.agents', 'skills', 'vgx-validate', 'SKILL.md');
-  await mkdir(join(cwd, '.agents', 'skills', 'vgx-validate'), { recursive: true });
+  const file = join(cwd, '.agents', 'skills', 'vgx-check', 'SKILL.md');
+  await mkdir(join(cwd, '.agents', 'skills', 'vgx-check'), { recursive: true });
   await writeFile(file, 'Existing user skill');
 
   assert.equal((await run(['install', '--agent', 'codex', '--update'], { cwd })).code, 1);
   assert.equal(await readFile(file, 'utf8'), 'Existing user skill');
-  await assert.rejects(readFile(join(cwd, '.agents', 'skills', 'vgx-run', 'SKILL.md')), { code: 'ENOENT' });
+  await assert.rejects(readFile(join(cwd, '.agents', 'skills', 'vgx-do', 'SKILL.md')), { code: 'ENOENT' });
 
   await rm(file);
   const result = await run(['install', '--agent', 'codex', '--json'], { cwd });

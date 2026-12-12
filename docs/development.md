@@ -20,7 +20,7 @@ npm ci --ignore-scripts
 npm run check
 ```
 
-`npm test` exercises the CLI with a local HTTP test endpoint. It covers the two requests in `run`, handling of missing information, review and comparison, coaching, provider failures, and safe skill installation. `npm run test:package` installs the generated archive into an isolated folder and checks the published command, both skill layouts, documentation links within the archive, and brand assets.
+`npm test` exercises the CLI with a local HTTP test endpoint. It covers the two requests in `do`, handling of missing information, review and comparison, coaching, provider failures, and safe skill installation. `npm run test:package` installs the generated archive into an isolated folder and checks the published command, both skill layouts, documentation links within the archive, and brand assets.
 
 CI runs these checks on Linux with Node.js 22 and 24, and on macOS and Windows with Node.js 24. The checks use a local endpoint. Add a synthetic request and observed result when a change depends on live model behavior. Record the model or assistant, source revision, operating system, and any limits in the pull request. The [walkthrough record](tutorial/session.md) shows how to report an observed result and a corrected request.
 

@@ -4,6 +4,8 @@
 
 Vega has two entry points. `vgx` runs in a terminal and sends AI requests to a configured provider. The `vgx-*` skills run in Codex or Claude Code with the assistant's existing login and model. You can use either on its own.
 
+> The examples below use the current source checkout. If you install `0.1.0-alfa` from npm, follow its [release documentation](https://github.com/codegress-com/vega/tree/v0.1.0-alfa).
+
 ## 1. Check Node.js
 
 Install [Node.js 22 or newer](https://nodejs.org/en/download), including npm. Open Terminal on macOS or Linux, or PowerShell on Windows. Run:
@@ -32,14 +34,14 @@ The version and help should print without a model key. To install the source che
 
 ### From npm
 
-Once a version is [published to the registry](https://www.npmjs.com/package/@codegress/vega), install it and open a fresh terminal:
+Install the [published alpha](https://www.npmjs.com/package/@codegress/vega) and open a fresh terminal.
 
 ```sh
 npm install --global @codegress/vega@alfa
 vgx --version
 ```
 
-Before the first registry release, use a source checkout. If you have the release archive, run `npm install --global ./codegress-vega-0.1.0-alfa.tgz` from its folder, using the filename you downloaded.
+If you have the release archive, run `npm install --global ./codegress-vega-0.1.0-alfa.tgz` from its folder, using the filename you downloaded.
 
 ## 3. Connect your assistant
 
@@ -47,12 +49,12 @@ Open the folder where you want to use Vega. In a terminal in **that folder**, ru
 
 | Assistant | Install in the current folder | Start in the assistant's chat |
 | --- | --- | --- |
-| Codex | `vgx install --agent codex` | `$vgx-run` |
-| Claude Code | `vgx install --agent claude` | `/vgx-run` |
+| Codex | `vgx install --agent codex` | `$vgx-do` |
+| Claude Code | `vgx install --agent claude` | `/vgx-do` |
 
 For setup directly from a checkout without a global command, run `node /absolute/path/to/vega/bin/vgx.mjs install --agent codex` from your own project folder. Use the full path to the checkout's file and select `claude` for Claude Code. Use `--user` to install for all your projects.
 
-Open a fresh assistant session in the project folder. Enter `$vgx-run` or `/vgx-run` followed by a request, such as “Write a one-sentence welcome for a new teammate.” [Check skill discovery](troubleshooting.md#installation-and-skill-discovery) if the assistant cannot find it.
+Open a fresh assistant session in the project folder. Enter `$vgx-do` or `/vgx-do` followed by a request, such as “Write a one-sentence welcome for a new teammate.” [Check skill discovery](troubleshooting.md#installation-and-skill-discovery) if the assistant cannot find it.
 
 ## 4. Set up the standalone CLI
 
@@ -71,7 +73,7 @@ On Windows, use the [masked input option in PowerShell 7.1 or later](https://lea
 $env:OPENAI_API_KEY = Read-Host -MaskInput 'OpenAI API key'
 ```
 
-Then try `vgx improve "Draft a one-sentence welcome for a new teammate."` in that terminal. You should get a rewritten prompt. See [model configuration](cli.md#model-configuration) for custom endpoints and separate models.
+Then try `vgx rewrite "Draft a one-sentence welcome for a new teammate."` in that terminal. You should get a rewritten prompt. See [model configuration](cli.md#model-configuration) for custom endpoints and separate models.
 
 ## Update Vega
 

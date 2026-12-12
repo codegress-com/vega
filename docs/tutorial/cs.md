@@ -10,9 +10,9 @@ Použijte [instalační návod](../install.md) a otevřete novou relaci Codexu n
 
 ## 2. Zadejte první požadavek
 
-V Codexu vložte toto zadání. V Claude Code použijte na začátku `/vgx-run`.
+V Codexu vložte toto zadání. V Claude Code použijte na začátku `/vgx-do`.
 
-> $vgx-run Ze zápisu připrav tabulku se sloupci Úkol, Kdo a Termín. Chybějící údaje označ „Neuvedeno“. Zápis: Klára pošle návrh do pátku. Je potřeba ověřit rezervaci místnosti. Datum zahájení zatím není rozhodnuto.
+> $vgx-do Ze zápisu připrav tabulku se sloupci Úkol, Kdo a Termín. Chybějící údaje označ „Neuvedeno“. Zápis: Klára pošle návrh do pátku. Je potřeba ověřit rezervaci místnosti. Datum zahájení zatím není rozhodnuto.
 
 V odpovědi hledejte návrh a rezervaci místnosti. Při [prvním skutečném spuštění](session.md#first-request) model z otevřeného data zahájení odvodil ještě třetí úkol. Ověřte každý řádek proti zápisu.
 
@@ -41,6 +41,6 @@ Terminál vypíše přepsaný prompt na stderr a tabulku na stdout. V chatu mů�
 
 ## 4. Připravte prompt na příště
 
-Použijte `vgx-improve` a požádejte o šablonu s místem pro nový zápis. Když zatím nevíte, co má složitější report obsahovat, použijte `vgx-coach`. V [ukázce kouče](session.md#coaching-example) se Vega nejprve zeptala, jaké rozhodnutí má měsíční report vedoucímu usnadnit.
+Použijte `vgx-rewrite` a požádejte o šablonu s místem pro nový zápis. Když zatím nevíte, co má složitější report obsahovat, použijte `vgx-coach`. V [ukázce kouče](session.md#coaching-example) se Vega nejprve zeptala, jaké rozhodnutí má měsíční report vedoucímu usnadnit.
 
 [Přehled pracovních postupů](../user-guide.md) · [Přehled technik](../prompting.md)

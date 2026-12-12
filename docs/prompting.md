@@ -23,6 +23,6 @@ Vega starts with the user's deliverable and uses the least complex technique tha
 
 **Test.** Try notes containing “Taylor will send the draft Friday. The launch date is still open.” An acceptable table contains one action assigned to Taylor, preserves “Friday”, and omits the unresolved date.
 
-For prompts you plan to reuse, keep the prompt, representative inputs, and observable pass criteria together. Use the same input and model when comparing two revisions. Include an incomplete example and check the response against the original input. `vgx compare` proposes a test, and `vgx validate` identifies places where the prompt could make the output hard to check.
+For prompts you plan to reuse, keep the prompt, representative inputs, and observable pass criteria together. Use the same input and model when comparing two revisions. Include an incomplete example and check the response against the original input. `vgx compare` proposes a test, and `vgx check` identifies places where the prompt could make the output hard to check.
 
 For more background, see the [OpenAI prompt engineering guide](https://developers.openai.com/api/docs/guides/prompt-engineering).

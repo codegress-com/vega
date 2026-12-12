@@ -15,8 +15,12 @@ Turn a rough request into a clearer prompt and use it to get an answer. Refine t
 
 ## Get started
 
+The commands in this guide are available in the [source checkout](docs/en/install.md#use-a-source-checkout). For the published `0.1.0-alfa` package, use its [release documentation](https://github.com/codegress-com/vega/tree/v0.1.0-alfa).
+
 1. [Install the alpha](docs/en/install.md) from a terminal or [copy an installation prompt](docs/en/install.md#install-with-a-coding-assistant).
 2. [Turn meeting notes into a task table](docs/en/tutorial.md).
 3. [Find help with your own work](docs/en/how-to.md).
+
+To see the prompt Vega uses before it answers, run `vgx do --show-prompt "Draft a short welcome for a new teammate."`.
 
 [Reference](docs/en/reference.md) · [Report an issue](CONTRIBUTING.md) · [MIT license](LICENSE)

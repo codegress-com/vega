@@ -53,10 +53,14 @@ try {
   if (process.platform === 'win32') await access(join(modules, '.bin', 'vgx.cmd'));
 
   assert.equal(invoke(bin, ['--version'], project).trim(), packed.version);
-  assert.match(invoke(bin, ['--help'], project), /vgx <command>/);
+  const help = invoke(bin, ['--help'], project);
+  assert.match(help, /vgx <command>/);
+  const commands = [...help.matchAll(/^  ([a-z][a-z-]*) {2,}(?=\S)/gm)].map(([, command]) => command);
+  assert.deepEqual(commands, ['do', 'rewrite', 'check', 'suggest-technique', 'coach', 'compare', 'install']);
+  assert.match(help, /--show-prompt.*\(do\)/);
   for (const [agent, folder] of [['codex', '.agents'], ['claude', '.claude']]) {
     const result = JSON.parse(invoke(bin, ['install', '--agent', agent, '--json'], project));
-    assert.equal(result.skills.length, 6);
+    assert.deepEqual(result.skills, commands.filter((command) => command !== 'install').map((command) => `vgx-${command}`));
     for (const name of result.skills) {
       const file = await readFile(join(project, folder, 'skills', name, 'SKILL.md'), 'utf8');
       assert.match(file, new RegExp(`^name: ${name}$`, 'm'));
@@ -64,6 +68,7 @@ try {
       if (agent === 'claude') assert.match(file, /^disable-model-invocation: true$/m);
       if (agent === 'codex') {
         const metadata = await readFile(join(project, folder, 'skills', name, 'agents', 'openai.yaml'), 'utf8');
+        assert.ok(metadata.includes(`$${name} `), `Missing default prompt invocation for ${name}`);
         assert.match(metadata, /allow_implicit_invocation: false/);
       }
     }

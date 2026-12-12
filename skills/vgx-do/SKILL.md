@@ -1,6 +1,6 @@
 ---
-name: vgx-run
-description: Improve and answer a plain-language request in the current chat. Use when the user explicitly asks Vega to run a task.
+name: vgx-do
+description: Improve and answer a plain-language request in the current chat. Use when the user explicitly asks Vega to do a task.
 ---
 <!-- Managed by Vega. -->
 
