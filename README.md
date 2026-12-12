@@ -8,7 +8,7 @@ Turn a rough request into a clearer prompt and use it to get an answer. Refine t
 
 ## Get started
 
-1. [Install Vega](docs/en/install.md).
+1. [Install Vega](docs/en/install.md) from a terminal or [copy an installation prompt](docs/en/install.md#install-with-a-coding-assistant).
 2. [Turn meeting notes into a task table](docs/en/tutorial.md).
 3. [Find help with your own work](docs/en/how-to.md).
 

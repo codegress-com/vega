@@ -2,6 +2,30 @@
 
 # Nainstalujte Vegu
 
+## Instalace pomocí asistenta
+
+Otevřete místní relaci v Codexu, Claude Code nebo jiném asistentovi, který umí na vašem počítači spouštět příkazy. Zkopírujte celý blok a vložte ho do chatu asistenta.
+
+```text
+Nainstaluj Vegu a připoj ji k tomuto asistentovi v právě otevřené složce projektu. Ověř
+Node.js 22+ a npm. Pokud nevíš, o kterou složku jde, zeptej se.
+
+Spusť npm install --global @codegress/vega@latest. Když balíček není dostupný a mám
+oficiální kopii Vegy, místo příkazu vgx použij node s úplnou cestou k jejímu
+bin/vgx.mjs. Ze složky mého projektu spusť vgx install --agent codex pro Codex nebo vgx
+install --agent claude pro Claude Code. U jiného asistenta ověř podporu SKILL.md a
+zjisti jeho složku pro dovednosti. Pokud umí ruční instalaci, zkopíruj do ní složky
+vgx-* z oficiálního balíčku nebo repozitáře bez přepsání existujících dovedností. Pokud
+je asistent neumí načíst, řekni mi to.
+
+Ověř vgx --version a soubory nainstalovaných dovedností. Řekni mi, jak asistenta
+restartovat, otevřít projekt a najít vgx-run. Po instalaci skonči. Dovednosti v chatu
+využívají stávající přihlášení asistenta. Kvůli ověření nevyžaduj klíč k API a neposílej
+žádný požadavek na model.
+```
+
+Pokud asistent nemůže spouštět místní příkazy nebo instalaci nedokončí, použijte níže uvedený postup pro terminál.
+
 ## Než začnete
 
 Nainstalujte [Node.js](https://nodejs.org/en/download) 22 nebo novější s npm. Ve Windows otevřete PowerShell, na macOS nebo Linuxu terminál.

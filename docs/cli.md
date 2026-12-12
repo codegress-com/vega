@@ -2,6 +2,8 @@
 
 # CLI reference
 
+[English product reference](en/reference.md) · [Česká reference](cs/reference.md)
+
 Run `vgx --help` for command syntax or `vgx --version` to see which version your terminal uses.
 
 ## Commands

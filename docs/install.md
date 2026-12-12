@@ -13,9 +13,7 @@ node --version
 npm --version
 ```
 
-With a coding assistant, you can paste this request into a local session that can open files and run commands.
-
-> Help me install Vega using its installation guide. Check Node.js and npm in this environment, start from the available checkout or npm package, and install the skill for this assistant. Show me how to start vgx-run from my project.
+Copy a ready-to-use installation prompt in [English](en/install.md#install-with-a-coding-assistant) or [Czech](cs/install.md#instalace-pomocí-asistenta).
 
 ## 2. Open a checkout or install the npm command
 
