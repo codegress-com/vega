@@ -39,8 +39,10 @@ The npm archive includes the CLI, skills, brand assets, and reader documentation
 
 1. Sign in with an npm account that can publish to `@codegress`. Run `npm login --registry https://registry.npmjs.org/` on the workstation.
 2. On the exact release revision of `main`, run `npm ci --ignore-scripts`, `npm run check`, and `npm pack --dry-run --ignore-scripts`. Review the archive contents.
-3. Run `npm publish --access public --ignore-scripts` and complete npm's account verification prompts.
+3. If the npm package name is new, create a minimal `package.json` in a temporary directory. Set the name to `@codegress/vega`, version to `0.0.0-stage`, and license to `MIT`. From that directory run `npm publish --tag stage --access public --ignore-scripts`. This creates the package entry needed for Trusted Publishing.
 4. In the npm package settings, authorize a GitHub Actions trusted publisher. Use organization `codegress-com`, repository `vega`, and workflow filename `publish-npm.yml`. Leave the environment field empty and enable direct publishing.
+5. On GitHub, run **Publish npm package** from `main` with **publish** checked. Complete the first successful workflow publish within two days so npm can validate the connection. [npm connection expiry](https://docs.npmjs.com/trusted-publishers/#trusted-publisher-configuration-expiry)
+6. Verify that `npm view @codegress/vega dist-tags.latest` reports the stable release. Install it from the registry in a clean npm prefix and run `vgx --version` and `vgx --help`. If you created the `stage` tag, remove it with `npm dist-tag rm @codegress/vega stage`. Publish the corresponding GitHub release.
 
 ### Later releases
 

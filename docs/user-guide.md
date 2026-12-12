@@ -13,6 +13,12 @@ Start with the task you want to accomplish. In the assistant's chat, type `$vgx-
 | Figure out what to ask for | `vgx-coach` | `vgx coach` | One question at a time, then a reusable prompt |
 | Choose between two drafts | `vgx-compare` | `vgx compare` | A comparison and an example of how to test the drafts |
 
+## Choose how much prompting help you need
+
+Start with a direct request for everyday writing when you already know the message, recipient, and tone. Use Vega when your task involves source material, a decision, or an output you would otherwise need to explain in several turns. Give it the source and say which facts or constraints matter.
+
+For recurring work, use `improve` to create a template. Try it on a typical input and on one with a missing detail. Compare the time to a usable result, including revisions. In the terminal, a successful `run` uses two model requests, which can add time and tokens to a simple task.
+
 ## Get an answer from a rough request
 
 Name the deliverable and attach the material it depends on. For a table, name the columns and say what to do if a value is missing. In chat, paste the material or attach it using the host. In the CLI, repeat `--context <path>` for UTF-8 text files.
