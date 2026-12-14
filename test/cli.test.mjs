@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { createProvider } from '../lib/provider.mjs';
 
 const cli = fileURLToPath(new URL('../bin/vgx.mjs', import.meta.url));
 const draft = { prompt: 'Draft a short neutral summary.', technique: 'direct', assumptions: [], questions: [] };
@@ -83,20 +84,88 @@ test('do uses two calls, preserving the original task and verbatim context', asy
   });
 });
 
-test('do keeps a requested table on stdout and the execution prompt on stderr', async (t) => {
+test('show-prompt takes precedence over fast and keeps the table on stdout', async (t) => {
   const prompt = 'Return only a table with Currency and Total columns.';
   const table = '| Currency | Total |\n| --- | ---: |\n| CZK | 1550 |';
   const { requests, env } = await fixture(t, { ...draft, prompt }, table);
-  const result = await run(['do', '--show-prompt', 'Return a table for the approved total of CZK 1550.'], { env });
+  const result = await run(['do', '--fast', '--show-prompt', 'Return a table for the approved total of CZK 1550.'], { env });
 
   assert.equal(result.code, 0, result.stderr);
   assert.equal(result.stdout, table + '\n');
   assert.equal(result.stderr, prompt + '\n');
+  assert.equal(requests.length, 2);
+  assert.equal(requests[1].body.response_format, undefined);
   const [planner, executor] = requests.map(({ body }) => body.messages);
   assert.match(planner[0].content, /Preserve the exact deliverable/);
   assert.match(executor[0].content, /return only that artifact unless the user asks for other text/);
   assert.match(executor[0].content, /Do not fill factual gaps/);
   assert.equal(JSON.parse(executor[1].content).prompt, prompt);
+});
+
+test('fast do sends original inputs and a strict text schema to the executor in one call', async (t) => {
+  const answer = '| Currency | Total |\n| --- | ---: |\n| CZK | 1550 |';
+  const { requests, env } = await fixture(t, { status: 'ok', answer, questions: [] });
+  const cwd = await workspace(t);
+  const text = 'CZK,1550,approved\n';
+  await writeFile(join(cwd, 'totals.txt'), text);
+  const request = 'Return only a table of approved totals.';
+  const result = await run(['do', '--fast', '--json', '--max-output-tokens', '900', '--context', 'totals.txt', request],
+    { cwd, env: { ...env, VGX_MODEL: 'editor', VGX_EXECUTOR_MODEL: 'writer' } });
+
+  assert.equal(result.code, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout), { status: 'ok', answer, questions: [] });
+  assert.equal(result.stderr, '');
+  assert.equal(requests.length, 1);
+  const { body } = requests[0];
+  assert.equal(body.model, 'writer');
+  assert.equal(body.max_completion_tokens, 900);
+  assert.equal(body.response_format.type, 'json_schema');
+  const { strict, schema } = body.response_format.json_schema;
+  assert.equal(strict, true);
+  assert.equal(schema.additionalProperties, false);
+  assert.deepEqual(schema.properties.answer, { type: 'string' });
+  assert.match(body.messages[0].content, /Keep qualifications on source facts/);
+  assert.deepEqual(JSON.parse(body.messages[1].content), { request, context: [{ name: 'totals.txt', text }] });
+});
+
+test('fast do asks for essential missing material in one call and exits with code 2', async (t) => {
+  const { requests, env } = await fixture(t, {
+    status: 'needs-input', answer: '', questions: ['Please provide the complaint.'],
+  });
+  const result = await run(['do', '--fast', 'Draft a reply to the attached complaint.'], { env });
+
+  assert.equal(result.code, 2);
+  assert.equal(result.stdout, '');
+  assert.equal(result.stderr, 'Please provide the complaint.\n');
+  assert.equal(requests.length, 1);
+});
+
+test('fast do fails safely on invalid results or unsupported Structured Outputs', async (t) => {
+  const { requests, env } = await fixture(t,
+    { status: 'ok', answer: ['Not a text deliverable'], questions: [] },
+    { status: 'needs-input', answer: 'An answer without the input', questions: ['Attach the source.'] },
+    { http: 400 });
+  for (const diagnostic of [/invalid fast result/, /invalid fast result/, /Structured Outputs support/]) {
+    const result = await run(['do', '--fast', '--json', 'Summarize the attached notes.'], { env });
+    assert.equal(result.code, 1);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, diagnostic);
+  }
+  assert.equal(requests.length, 3);
+});
+
+test('the OpenAI API uses GPT-6 Luna when no model is configured', async (t) => {
+  const models = [];
+  t.mock.method(globalThis, 'fetch', async (_url, { body }) => {
+    models.push(JSON.parse(body).model);
+    return Response.json({ choices: [{ finish_reason: 'stop', message: { content: 'Test answer.' } }] });
+  });
+
+  await createProvider({ OPENAI_API_KEY: 'test-key' })({ instructions: 'Test.', input: {}, maxTokens: 10 });
+  await createProvider({ OPENAI_API_KEY: 'test-key', VGX_MODEL: 'chosen-model' })({
+    instructions: 'Test.', input: {}, maxTokens: 10,
+  });
+  assert.deepEqual(models, ['gpt-6-luna', 'chosen-model']);
 });
 
 test('essential gaps stop do before the answer request', async (t) => {

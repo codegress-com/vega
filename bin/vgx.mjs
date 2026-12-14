@@ -6,7 +6,7 @@ import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 import { installSkills } from '../lib/install.mjs';
 import { createProvider, positiveInteger } from '../lib/provider.mjs';
-import { design, execute } from '../lib/prompting.mjs';
+import { design, execute, executeFast } from '../lib/prompting.mjs';
 
 const commands = new Set(['do', 'rewrite', 'check', 'suggest-technique', 'coach', 'compare', 'install']);
 const aliases = { run: 'do', improve: 'rewrite', validate: 'check', recommend: 'suggest-technique' };
@@ -32,7 +32,8 @@ Options
   --file <path>               Read the request from a UTF-8 text file
   --context <path>            Attach reference text (repeatable)
   --json                      Emit the result as JSON
-  --show-prompt               Show the improved prompt on stderr (do)
+  --fast                      Answer in one model request (do)
+  --show-prompt               Show the improved prompt on stderr with two requests (do)
   --max-output-tokens <n>     Set the answer token budget (do, default 4096)
   --against <path>            Read candidate B (compare)
   --agent codex|claude        Select the skill host (install)
@@ -173,6 +174,7 @@ async function main(args) {
     ? { agent: { type: 'string' }, user: { type: 'boolean' }, update: { type: 'boolean' }, json: { type: 'boolean' } }
     : { ...inputOptions };
   if (command === 'do') {
+    options.fast = { type: 'boolean' };
     options['show-prompt'] = { type: 'boolean' };
     options['max-output-tokens'] = { type: 'string', default: '4096' };
   }
@@ -193,9 +195,15 @@ async function main(args) {
     : { request, context };
   if (input.candidateB !== undefined && !input.candidateB.trim()) throw new Error('Candidate B is empty.');
   const complete = createProvider(process.env);
-  let result = command === 'coach'
-    ? await coach(complete, input, remaining)
-    : await design(complete, command === 'do' ? 'rewrite' : command, input);
+  const fast = command === 'do' && values.fast && !values['show-prompt'];
+  let result;
+  if (fast) {
+    result = await executeFast(complete, input, maxTokens);
+  } else if (command === 'coach') {
+    result = await coach(complete, input, remaining);
+  } else {
+    result = await design(complete, command === 'do' ? 'rewrite' : command, input);
+  }
 
   if (result.questions?.length) {
     if (values.json) stdout(JSON.stringify({ status: 'needs-input', ...result }));
@@ -203,7 +211,7 @@ async function main(args) {
     process.exitCode = 2;
     return;
   }
-  if (command === 'do') {
+  if (command === 'do' && !fast) {
     if (values['show-prompt']) stderr(result.prompt.trim());
     const answer = await execute(complete, {
       originalTask: request,

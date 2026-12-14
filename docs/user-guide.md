@@ -21,7 +21,9 @@ Name the deliverable and attach the material it depends on. For a table, name th
 vgx do "Extract agreed tasks with owners and dates. Mark missing values." --context meeting-notes.txt --show-prompt
 ```
 
-The terminal command uses one model request to draft a prompt and a separate request to answer the task. Both receive the relevant reference text. The chat skill prepares and applies the prompt in the current conversation. Ask to see the rewritten prompt in chat, or use `--show-prompt` at the terminal. If Vega asks for missing input, provide it in the next turn or rerun the terminal command with the additional details.
+By default, the terminal command uses one model request to draft a prompt and a separate request to answer the task. Both receive the relevant reference text. The chat skill prepares and applies the prompt in the current conversation. Ask to see the rewritten prompt in chat, or use `--show-prompt` at the terminal. If Vega asks for missing input, provide it in the next turn or rerun the terminal command with the additional details.
+
+For a clear and complete terminal request, use `vgx do --fast "Write one sentence thanking our volunteers."` to send just one model request. This uses a [model with Structured Outputs](cli.md#model-configuration). To inspect a rewritten prompt, add `--show-prompt` to select the two-step workflow.
 
 ## Prepare a reusable prompt
 

@@ -38,7 +38,8 @@ Dosavadní příkazy `run`, `improve`, `validate` a `recommend` dál fungují ja
 | `--file PATH` | Načte zadání ze souboru v UTF-8. |
 | `--context PATH` | Přiloží soubor s podklady v UTF-8. Volbu lze opakovat. |
 | `--json` | Zapíše strukturovaný výstup na stdout. Otázky režimu coach stále míří na stderr. |
-| `--show-prompt` | Vypíše upravený prompt na stderr před odpovědí modelu. Pouze u `do`. |
+| `--fast` | Zodpoví jasné zadání v jednom volání modelu s podporou Structured Outputs. Pouze u `do`. |
+| `--show-prompt` | Použije dvoukrokový postup `do` a před odpovědí vypíše upravený prompt na stderr. Má přednost před `--fast`. |
 | `--max-output-tokens N` | Určí limit odpovědi pro `do`. Výchozí hodnota je 4096. |
 | `--against PATH` | Určí soubor s druhým promptem pro `compare`. |
 | `--agent HOST` | Vybere `codex` nebo `claude` pro `install`. |
@@ -56,7 +57,7 @@ Zadání předejte jako text, pomocí `--file` nebo přes standardní vstup. Př
 | `OPENAI_API_KEY` | Klíč OpenAI, pokud `VGX_API_KEY` chybí a používáte rozhraní OpenAI |
 | `VGX_API_KEY` | Klíč pro poskytovatele nastaveného ve Veze |
 | `VGX_BASE_URL` | Základní adresa před `/chat/completions`. Výchozí je `https://api.openai.com/v1`. Použijte HTTPS, případně HTTP pro místní adresu loopback. |
-| `VGX_MODEL` | Model pro tvorbu promptu a ve výchozím nastavení i pro odpověď. Výchozí je `gpt-5-mini`. |
+| `VGX_MODEL` | Model pro tvorbu promptu a ve výchozím nastavení i pro odpověď. Výchozí je `gpt-6-luna` na OpenAI a `gpt-5-mini` na vlastním endpointu. |
 | `VGX_EXECUTOR_MODEL` | Volitelný model pro odpověď v režimu `do` |
 | `VGX_TIMEOUT_MS` | Časový limit požadavku v milisekundách. Výchozí hodnota je 60000. |
 
@@ -67,6 +68,7 @@ Příkazy využívající model vracejí při úspěchu `status: "ok"` nebo při
 | Příkaz | Pole |
 | --- | --- |
 | `do` | `prompt`, `technique`, `assumptions`, `questions`, `answer` |
+| `do --fast` | `status`, `answer`, `questions` |
 | `rewrite` | `prompt`, `technique`, `assumptions`, `questions` |
 | `check` | `checks` (`criterion`, `status`, `reason`, `fix`) |
 | `suggest-technique` | `primary`, `secondary`, `reason`, `example` |
