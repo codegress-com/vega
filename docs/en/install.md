@@ -11,7 +11,7 @@ Install Vega and connect it to this coding assistant for the project folder I ha
 Check Node.js 22+ and npm. If the folder is unclear, ask which project should get the
 skills.
 
-Run npm install --global @codegress/vega@alfa. If the package is unavailable and I
+Run npm install --global @codegress/vega. If the package is unavailable and I
 have the official Vega checkout, use node with the absolute path to its bin/vgx.mjs as
 the vgx command. Run vgx install --agent codex for Codex or vgx install --agent claude
 for Claude Code from my project folder. Another assistant needs SKILL.md support: verify
@@ -35,7 +35,7 @@ Open Terminal on macOS or Linux, PowerShell on Windows, or your Linux terminal i
 
 ## Install with npm
 
-1. Run `npm install --global @codegress/vega@alfa`. Open a new terminal and run `vgx --version`. The commands below require `0.1.1-alfa` or later.
+1. Run `npm install --global @codegress/vega`. To select the latest alpha explicitly, use `@codegress/vega@alfa`. Open a new terminal and run `vgx --version`. The commands below require `0.1.1-alfa` or later.
 2. From the folder where you want to use Vega, run `vgx install --agent codex` or `vgx install --agent claude`.
 3. Reopen that folder in a fresh assistant session. Enter `$vgx-do` in Codex or `/vgx-do` in Claude Code, followed by your request. The skills use the assistant's existing login.
 

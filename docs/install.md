@@ -32,10 +32,10 @@ The version and help should print without a model key. To install the source che
 
 ### From npm
 
-Install the [published alpha](https://www.npmjs.com/package/@codegress/vega) and open a fresh terminal.
+Install the [latest release](https://www.npmjs.com/package/@codegress/vega) and open a fresh terminal. Use `@codegress/vega@alfa` to select the most recent alpha explicitly.
 
 ```sh
-npm install --global @codegress/vega@alfa
+npm install --global @codegress/vega
 vgx --version
 ```
 
