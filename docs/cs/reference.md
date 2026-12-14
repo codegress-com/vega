@@ -27,6 +27,8 @@ V Codexu zadejte před název dovednosti `$`, v Claude Code použijte `/`. Ostat
 | `vgx compare --file a.txt --against b.txt` | Rozdíly a navržená zkouška |
 | `vgx install --agent HOST [--user] [--update]` | Nainstaluje dovednosti pro `codex` nebo `claude`. |
 
+Pokud chcete výsledek z `vgx do` použít v tabulce, JSONu nebo při importu, uveďte přesné sloupce nebo pole. Vega vrátí požadovaný výstup a poznámky ke kontrole připojí jen na požádání.
+
 Dosavadní příkazy `run`, `improve`, `validate` a `recommend` dál fungují jako aliasy.
 
 ## Parametry příkazů

@@ -83,6 +83,22 @@ test('do uses two calls, preserving the original task and verbatim context', asy
   });
 });
 
+test('do keeps a requested table on stdout and the execution prompt on stderr', async (t) => {
+  const prompt = 'Return only a table with Currency and Total columns.';
+  const table = '| Currency | Total |\n| --- | ---: |\n| CZK | 1550 |';
+  const { requests, env } = await fixture(t, { ...draft, prompt }, table);
+  const result = await run(['do', '--show-prompt', 'Return a table for the approved total of CZK 1550.'], { env });
+
+  assert.equal(result.code, 0, result.stderr);
+  assert.equal(result.stdout, table + '\n');
+  assert.equal(result.stderr, prompt + '\n');
+  const [planner, executor] = requests.map(({ body }) => body.messages);
+  assert.match(planner[0].content, /Preserve the exact deliverable/);
+  assert.match(executor[0].content, /return only that artifact unless the user asks for other text/);
+  assert.match(executor[0].content, /Do not fill factual gaps/);
+  assert.equal(JSON.parse(executor[1].content).prompt, prompt);
+});
+
 test('essential gaps stop do before the answer request', async (t) => {
   const { requests, env } = await fixture(t, { ...draft, prompt: '', questions: ['Which source should I use?'] });
   const result = await run(['do', '--json', 'Summarize the attachment.'], { env });

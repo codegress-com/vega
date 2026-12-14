@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Coach moves past settled or deferred choices and drafts from the conversation if a model proposes a repeat question.
+- The `do` command preserves requested output boundaries and avoids filling factual gaps with plausible details.
 
 ## 0.1.1-alfa
 

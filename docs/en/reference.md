@@ -27,6 +27,8 @@ In Codex, put `$` before the skill name. In Claude Code, put `/` before it. Othe
 | `vgx compare --file a.txt --against b.txt` | Differences and a proposed test |
 | `vgx install --agent HOST [--user] [--update]` | Install skills for `codex` or `claude`. |
 
+For `vgx do`, specify the exact fields or columns when the result will be used in a table, JSON document, or import. The answer uses that format and includes verification notes only when requested.
+
 The previous terminal names `run`, `improve`, `validate`, and `recommend` still work as aliases.
 
 ## Command options
