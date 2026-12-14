@@ -25,7 +25,7 @@ The terminal command uses one model request to draft a prompt and a separate req
 
 ## Prepare a reusable prompt
 
-Use `rewrite` when you already know the goal and want a clean draft. For a repeating weekly task, say which fields change between runs, such as the source notes. Use `coach` when decisions are still open. Describe what you want the output to help you do, answer one focused question at a time, and check the final scope and assumptions before saving the prompt.
+Use `rewrite` when you already know the goal and want a clean draft. For a repeating weekly task, say which fields change between runs, such as the source notes. Use `coach` when decisions are still open. Describe what you want the output to help you do, answer one focused question at a time, and check the final scope and assumptions before saving the prompt. If you have not decided something yet, say so. Coach moves on and can leave a placeholder for that detail.
 
 ```sh
 vgx rewrite "Draft a reusable prompt for a weekly update from team notes."

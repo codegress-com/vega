@@ -83,6 +83,22 @@ test('do uses two calls, preserving the original task and verbatim context', asy
   });
 });
 
+test('do keeps a requested table on stdout and the execution prompt on stderr', async (t) => {
+  const prompt = 'Return only a table with Currency and Total columns.';
+  const table = '| Currency | Total |\n| --- | ---: |\n| CZK | 1550 |';
+  const { requests, env } = await fixture(t, { ...draft, prompt }, table);
+  const result = await run(['do', '--show-prompt', 'Return a table for the approved total of CZK 1550.'], { env });
+
+  assert.equal(result.code, 0, result.stderr);
+  assert.equal(result.stdout, table + '\n');
+  assert.equal(result.stderr, prompt + '\n');
+  const [planner, executor] = requests.map(({ body }) => body.messages);
+  assert.match(planner[0].content, /Preserve the exact deliverable/);
+  assert.match(executor[0].content, /return only that artifact unless the user asks for other text/);
+  assert.match(executor[0].content, /Do not fill factual gaps/);
+  assert.equal(JSON.parse(executor[1].content).prompt, prompt);
+});
+
 test('essential gaps stop do before the answer request', async (t) => {
   const { requests, env } = await fixture(t, { ...draft, prompt: '', questions: ['Which source should I use?'] });
   const result = await run(['do', '--json', 'Summarize the attachment.'], { env });
@@ -112,6 +128,42 @@ test('coach sends the answer and returns a prompt without executing it', async (
   assert.deepEqual(JSON.parse(requests[1].body.messages[1].content).history, [
     { question: 'Who is the report for?', answer: 'My manager' },
   ]);
+});
+
+test('coach moves from a deferred decision to a distinct question and suppresses a paraphrased repeat', async (t) => {
+  const opening = { question: 'Má report pokrývat jednu směnu?', decision: 'timeframe', prompt: '', summary: '', assumptions: [] };
+  const format = { ...opening, question: 'Jaký formát má report mít?', decision: 'output-format' };
+  const repeat = { ...opening, question: 'Za kterou směnu se má report sestavit?' };
+  const draft = { question: '', decision: '', prompt: 'Sepiš pět bodů za [období].', summary: 'Report za směnu.', assumptions: [] };
+  const { requests, env } = await fixture(t, opening, format, repeat, draft);
+  const result = await run(['coach', '--json', 'Potřebuji report.'], { env, stdin: 'To není určeno.\nPět bodů.\n' });
+
+  assert.equal(result.code, 0, result.stderr);
+  assert.equal(result.stderr, 'Má report pokrývat jednu směnu?\nJaký formát má report mít?\n');
+  assert.deepEqual(JSON.parse(result.stdout), {
+    status: 'ok', question: '', prompt: draft.prompt, summary: draft.summary, assumptions: [],
+  });
+  assert.equal(requests.length, 4);
+  const finalRequest = JSON.parse(requests[3].body.messages[1].content);
+  assert.equal(finalRequest.questionsLeft, 0);
+  assert.deepEqual(finalRequest.history, [
+    { question: opening.question, answer: 'To není určeno.', decision: 'timeframe' },
+    { question: format.question, answer: 'Pět bodů.', decision: 'output-format' },
+  ]);
+});
+
+test('coach suppresses a repeated question without a decision identifier', async (t) => {
+  const opening = { question: 'Which period?', prompt: '', summary: '', assumptions: [] };
+  const { requests, env } = await fixture(t, opening,
+    { ...opening, question: 'WHICH  PERIOD !' },
+    { ...opening, question: '', prompt: 'Write a report for [period].', summary: 'Shift report.' });
+  const result = await run(['coach', '--json', 'Help with a shift report.'], { env, stdin: 'I don’t know.\n' });
+
+  assert.equal(result.code, 0, result.stderr);
+  assert.equal(result.stderr, 'Which period?\n');
+  assert.equal(JSON.parse(result.stdout).prompt, 'Write a report for [period].');
+  assert.equal(requests.length, 3);
+  assert.equal(JSON.parse(requests[2].body.messages[1].content).questionsLeft, 0);
 });
 
 test('check, suggest-technique, and compare return their mode-specific results', async (t) => {

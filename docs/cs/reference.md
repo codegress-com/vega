@@ -27,6 +27,8 @@ V Codexu zadejte před název dovednosti `$`, v Claude Code použijte `/`. Ostat
 | `vgx compare --file a.txt --against b.txt` | Rozdíly a navržená zkouška |
 | `vgx install --agent HOST [--user] [--update]` | Nainstaluje dovednosti pro `codex` nebo `claude`. |
 
+Pokud chcete výsledek z `vgx do` použít v tabulce, JSONu nebo při importu, uveďte přesné sloupce nebo pole. Vega vrátí požadovaný výstup a poznámky ke kontrole připojí jen na požádání.
+
 Dosavadní příkazy `run`, `improve`, `validate` a `recommend` dál fungují jako aliasy.
 
 ## Parametry příkazů
@@ -45,7 +47,7 @@ Dosavadní příkazy `run`, `improve`, `validate` a `recommend` dál fungují ja
 | `-h, --help` | Zobrazí nápovědu. Lze použít i hlavní příkaz `help`. |
 | `-v, --version` | Vypíše verzi. |
 
-Zadání předejte jako text, pomocí `--file` nebo přes standardní vstup. Příkaz `coach` potřebuje úvodní text nebo soubor a následné odpovědi čte ze standardního vstupu. Před text, který začíná pomlčkou, vložte `--`. Společný limit vstupů je 120 000 znaků. Kód `0` znamená, že Vega vytvořila výsledek, `1` značí chybu a `2` znamená, že chybí podklady. Kontrola promptu může vrátit nálezy s kódem `0`.
+Zadání předejte jako text, pomocí `--file` nebo přes standardní vstup. Příkaz `coach` potřebuje úvodní text nebo soubor a následné odpovědi čte ze standardního vstupu. Pokud něco ještě nevíte, řekněte to a kouč může v promptu ponechat místo k doplnění. Před text, který začíná pomlčkou, vložte `--`. Společný limit vstupů je 120 000 znaků. Kód `0` znamená, že Vega vytvořila výsledek, `1` značí chybu a `2` znamená, že chybí podklady. Kontrola promptu může vrátit nálezy s kódem `0`.
 
 ## Nastavení poskytovatele v terminálu
 

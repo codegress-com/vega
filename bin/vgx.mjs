@@ -98,27 +98,41 @@ async function readInputs(command, positionals, options) {
   return { request, context, remaining };
 }
 
+function coachQuestionKey(question) {
+  return question.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
 async function coach(complete, input, remaining) {
   const history = [];
+  let draftOnly = false;
   let terminal;
   try {
     while (true) {
-      const questionsLeft = maxCoachQuestions - history.length;
-      const result = await design(complete, 'coach', { ...input, history, questionsLeft });
+      const questionsLeft = draftOnly ? 0 : maxCoachQuestions - history.length;
+      const { decision, ...result } = await design(complete, 'coach', { ...input, history, questionsLeft });
       if (result.prompt.trim()) return result;
-      if (!questionsLeft) throw new Error('The model did not draft a prompt within five questions.');
+      if (!questionsLeft) throw new Error('The model did not draft a prompt when asked to finish.');
+
+      const question = result.question.trim();
+      const questionKey = coachQuestionKey(question);
+      if (history.some((entry) => (decision && entry.decision === decision) ||
+        coachQuestionKey(entry.question) === questionKey)) {
+        draftOnly = true;
+        continue;
+      }
+
       if (!terminal) {
         const readline = createInterface({ input: process.stdin, output: process.stderr, terminal: process.stdin.isTTY });
         terminal = { readline, lines: readline[Symbol.asyncIterator]() };
       }
-      stderr(result.question.trim());
+      stderr(question);
       if (process.stderr.isTTY) process.stderr.write('> ');
       const line = await terminal.lines.next();
       if (line.done) throw new Error('Coach ended before receiving an answer.');
       const answer = line.value.trim();
       remaining -= answer.length;
       if (remaining < 0) throw new Error(`Input exceeds ${maxInput} characters.`);
-      history.push({ question: result.question.trim(), answer });
+      history.push({ question, answer, ...(decision && { decision }) });
     }
   } finally {
     terminal?.readline.close();
