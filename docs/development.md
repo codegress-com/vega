@@ -2,6 +2,8 @@
 
 # Develop Vega
 
+Maintainer reference for `@vhrcgcom`. Use the [feedback guide](../CONTRIBUTING.md) to report an issue or suggest a change.
+
 Use Node.js 22 or later. Run development commands from the repository root.
 
 | Path | Responsibility |
@@ -52,7 +54,7 @@ Update the changelog and run `npm version <version> --no-git-tag-version` in a r
 
 Confirm that `npm view @codegress/vega dist-tags` shows the released version under `latest`. After an alpha release, `alfa` should point to the same version. Create the matching tag and publish the GitHub release with the changelog entry. [npm trusted publishing documentation](https://docs.npmjs.com/trusted-publishers/)
 
-[Contributing](../CONTRIBUTING.md) · [Engineering policy](../policies/engineering.md)
+[Feedback](../CONTRIBUTING.md) · [Engineering policy](../policies/engineering.md)
 
 
 ## Maintain product documentation
