@@ -114,6 +114,42 @@ test('coach sends the answer and returns a prompt without executing it', async (
   ]);
 });
 
+test('coach moves from a deferred decision to a distinct question and suppresses a paraphrased repeat', async (t) => {
+  const opening = { question: 'Má report pokrývat jednu směnu?', decision: 'timeframe', prompt: '', summary: '', assumptions: [] };
+  const format = { ...opening, question: 'Jaký formát má report mít?', decision: 'output-format' };
+  const repeat = { ...opening, question: 'Za kterou směnu se má report sestavit?' };
+  const draft = { question: '', decision: '', prompt: 'Sepiš pět bodů za [období].', summary: 'Report za směnu.', assumptions: [] };
+  const { requests, env } = await fixture(t, opening, format, repeat, draft);
+  const result = await run(['coach', '--json', 'Potřebuji report.'], { env, stdin: 'To není určeno.\nPět bodů.\n' });
+
+  assert.equal(result.code, 0, result.stderr);
+  assert.equal(result.stderr, 'Má report pokrývat jednu směnu?\nJaký formát má report mít?\n');
+  assert.deepEqual(JSON.parse(result.stdout), {
+    status: 'ok', question: '', prompt: draft.prompt, summary: draft.summary, assumptions: [],
+  });
+  assert.equal(requests.length, 4);
+  const finalRequest = JSON.parse(requests[3].body.messages[1].content);
+  assert.equal(finalRequest.questionsLeft, 0);
+  assert.deepEqual(finalRequest.history, [
+    { question: opening.question, answer: 'To není určeno.', decision: 'timeframe' },
+    { question: format.question, answer: 'Pět bodů.', decision: 'output-format' },
+  ]);
+});
+
+test('coach suppresses a repeated question without a decision identifier', async (t) => {
+  const opening = { question: 'Which period?', prompt: '', summary: '', assumptions: [] };
+  const { requests, env } = await fixture(t, opening,
+    { ...opening, question: 'WHICH  PERIOD !' },
+    { ...opening, question: '', prompt: 'Write a report for [period].', summary: 'Shift report.' });
+  const result = await run(['coach', '--json', 'Help with a shift report.'], { env, stdin: 'I don’t know.\n' });
+
+  assert.equal(result.code, 0, result.stderr);
+  assert.equal(result.stderr, 'Which period?\n');
+  assert.equal(JSON.parse(result.stdout).prompt, 'Write a report for [period].');
+  assert.equal(requests.length, 3);
+  assert.equal(JSON.parse(requests[2].body.messages[1].content).questionsLeft, 0);
+});
+
 test('check, suggest-technique, and compare return their mode-specific results', async (t) => {
   const checks = ['goal', 'context', 'inputs', 'constraints', 'output', 'verification', 'efficiency']
     .map((criterion) => ({ criterion, status: 'pass', reason: 'Sufficient for this task.', fix: '' }));

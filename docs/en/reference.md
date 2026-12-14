@@ -45,7 +45,7 @@ The previous terminal names `run`, `improve`, `validate`, and `recommend` still 
 | `-h, --help` | Show help. The top-level `help` command works too. |
 | `-v, --version` | Print the installed version. |
 
-Provide the request as text, with `--file`, or on stdin. `coach` needs initial text or a file and reads subsequent answers from stdin. Put `--` before positional text that begins with a hyphen. The combined input limit is 120,000 characters. Exit code `0` means a result was produced, `1` indicates an error, and `2` means Vega needs more input. Validation can report findings with code `0`.
+Provide the request as text, with `--file`, or on stdin. `coach` needs initial text or a file and reads subsequent answers from stdin. If a decision is open, say so and Coach can draft with a placeholder. Put `--` before positional text that begins with a hyphen. The combined input limit is 120,000 characters. Exit code `0` means a result was produced, `1` indicates an error, and `2` means Vega needs more input. Validation can report findings with code `0`.
 
 ## Terminal provider settings
 
