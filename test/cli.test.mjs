@@ -124,6 +124,7 @@ test('fast do sends original inputs and a strict text schema to the executor in 
   assert.equal(strict, true);
   assert.equal(schema.additionalProperties, false);
   assert.deepEqual(schema.properties.answer, { type: 'string' });
+  assert.match(body.messages[0].content, /Keep qualifications on source facts/);
   assert.deepEqual(JSON.parse(body.messages[1].content), { request, context: [{ name: 'totals.txt', text }] });
 });
 
