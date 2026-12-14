@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added `vgx do --fast` for a single structured request, with the two-step workflow selected by `--show-prompt`.
+- Updated the OpenAI API default to `gpt-6-luna` after the retirement of `gpt-5-mini`.
+
 - Coach moves past settled or deferred choices and drafts from the conversation if a model proposes a repeat question.
 - The `do` command preserves requested output boundaries and avoids filling factual gaps with plausible details.
 

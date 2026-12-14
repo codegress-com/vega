@@ -38,7 +38,8 @@ The previous terminal names `run`, `improve`, `validate`, and `recommend` still 
 | `--file PATH` | Read the request from a UTF-8 file. |
 | `--context PATH` | Attach a UTF-8 reference file. Repeat for more files. |
 | `--json` | Print structured output on stdout. In coach mode questions still go to stderr. |
-| `--show-prompt` | Print the rewritten prompt on stderr before the model answers. Only for `do`. |
+| `--fast` | Answer a clear request in one model call using Structured Outputs. Only for `do`. |
+| `--show-prompt` | Use the two-step `do` workflow and print the rewritten prompt on stderr before the model answers. This option takes precedence over `--fast`. |
 | `--max-output-tokens N` | Set the answer budget for `do`. Defaults to 4096. |
 | `--against PATH` | Supply the second prompt file for `compare`. |
 | `--agent HOST` | Choose `codex` or `claude` for `install`. |
@@ -56,7 +57,7 @@ Provide the request as text, with `--file`, or on stdin. `coach` needs initial t
 | `OPENAI_API_KEY` | OpenAI key when `VGX_API_KEY` is absent and the endpoint belongs to OpenAI |
 | `VGX_API_KEY` | Key Vega should use for its configured endpoint |
 | `VGX_BASE_URL` | Base URL before `/chat/completions`. Defaults to `https://api.openai.com/v1`. Use HTTPS, or HTTP on loopback. |
-| `VGX_MODEL` | Model used for prompt design and, by default, for the answer. Defaults to `gpt-5-mini`. |
+| `VGX_MODEL` | Prompt design model and default answer model. Defaults to `gpt-6-luna` on OpenAI and `gpt-5-mini` on custom endpoints. |
 | `VGX_EXECUTOR_MODEL` | Optional model for the answer in `do` |
 | `VGX_TIMEOUT_MS` | Request timeout in milliseconds. Defaults to 60000. |
 
@@ -67,6 +68,7 @@ AI commands include `status: "ok"` on success or `status: "needs-input"` with `q
 | Command | Fields |
 | --- | --- |
 | `do` | `prompt`, `technique`, `assumptions`, `questions`, `answer` |
+| `do --fast` | `status`, `answer`, `questions` |
 | `rewrite` | `prompt`, `technique`, `assumptions`, `questions` |
 | `check` | `checks` (`criterion`, `status`, `reason`, `fix`) |
 | `suggest-technique` | `primary`, `secondary`, `reason`, `example` |

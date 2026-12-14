@@ -18,6 +18,7 @@
 | Vega asks for an API key | Set `OPENAI_API_KEY` in the terminal session running Vega, or set `VGX_API_KEY` for your custom endpoint. The chat skills use the assistant's login. |
 | HTTP 401 or 403 | Check the selected key, provider, and access to both configured models. |
 | HTTP 429 | Check the provider's quota and rate limits for the selected account. |
+| HTTP 400 or 422 with `do --fast` | Verify that your configured answer model and endpoint support Structured Outputs, or use `vgx do`. |
 | The request times out | Check that the endpoint is reachable. For a slower model, set a higher `VGX_TIMEOUT_MS`. |
 | The provider returns invalid JSON, an invalid design result, or no complete text | Check whether the endpoint and selected model support Chat Completions JSON object mode. Try a simpler request or a different `VGX_MODEL`. |
 | The answer was cut off | Reduce the requested output or raise `vgx do --max-output-tokens`. If Vega reports the design response was cut off, narrow the request or select another design model. |
