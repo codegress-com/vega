@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3-alfa
+
+- Enabled automated npm `latest` promotion through the release workflow's trusted publisher.
+
 ## 0.1.2-alfa
 
 - Added `vgx do --fast` for a single structured request, with the two-step workflow selected by `--show-prompt`.

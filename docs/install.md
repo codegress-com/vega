@@ -39,7 +39,7 @@ npm install --global @codegress/vega
 vgx --version
 ```
 
-If you have the release archive, run `npm install --global ./codegress-vega-0.1.2-alfa.tgz` from its folder, using the filename you downloaded.
+If you have the release archive, run `npm install --global ./codegress-vega-0.1.3-alfa.tgz` from its folder, using the filename you downloaded.
 
 ## 3. Connect your assistant
 
